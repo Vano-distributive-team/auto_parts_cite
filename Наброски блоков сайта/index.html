@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Motuz Motors - Каталог запчастей</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <nav>
+            <h1>Motuz Motors</h1>
+            <ul>
+                <li><a href="index.html">Главная</a></li>
+                <li><a href="categories.html">Категории</a></li>
+                <li><a href="brands.html">Марки</a></li>
+                <li><a href="about.html">О нас</a></li>
+                <li><a href="contacts.html">Контакты</a></li>
+                <li><a href="cart.html">Корзина</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section class="search-form">
+        <form action="search-results.html" method="GET">
+            <div class="filters-container">
+                <input type="text" placeholder="Артикул" name="article">
+                <input type="text" placeholder="Марка авто" name="brand">
+                <input type="text" placeholder="Теги (через запятую)" name="tags">
+                
+                <select name="category" class="filter-select">
+                    <option value="">Все категории</option>
+                    <option>Двигатель</option>
+                    <option>Тормозная система</option>
+                    <option>Электрика</option>
+                    <option>Кузовные детали</option>
+                    <option>Подвеска</option>
+                </select>
+
+                <div class="price-filter">
+                    <div class="price-input-group">
+                        <label>Цена от:</label>
+                        <input type="number" name="min_price" placeholder="₽" min="0">
+                    </div>
+                    <div class="price-input-group">
+                        <label>до:</label>
+                        <input type="number" name="max_price" placeholder="₽" min="0">
+                    </div>
+                </div>
+
+                <button type="submit" class="btn">Найти</button>
+            </div>
+        </form>
+    </section>
+
+    <section class="categories">
+        <h2 style="padding: 0 2rem;">Популярные категории</h2>
+        <div class="category-grid">
+            <a href="category-engine.html" class="category-card">
+                <img src="engine-cat.jpg" alt="Двигатель">
+                <h3>Запчасти двигателя</h3>
+            </a>
+            <a href="category-brakes.html" class="category-card">
+                <img src="brakes-cat.jpg" alt="Тормозная система">
+                <h3>Тормозная система</h3>
+            </a>
+        </div>
+    </section>
+
+    <main class="catalog-grid">
+        <!-- Пример товара  -->
+        <div class="item-card">
+            <img src="part1.jpg" alt="Тормозные колодки">
+            <h3>Тормозные колодки</h3>
+            <p>Артикул: TK-1234</p>
+            <p>Марки: Toyota, Honda, Nissan</p>
+            <p>Аналоги: TK-5678, TK-9012</p>
+            <div class="price">2 500 ₽</div>
+            <button class="btn add-to-cart" data-id="1" data-name="Тормозные колодки" data-price="2500">
+                В корзину
+            </button>
+        </div>
+    </main>
+
+    <script src="cart.js"></script>
+</body>
+</html>
+
+<!-- Я <3 ЯНДЕКС ПРАКТИКУМ  -->
