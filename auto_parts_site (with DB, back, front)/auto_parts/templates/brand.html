@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Ford запчасти | Motuz Motors</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <nav>
+            <h1>Motuz Motors</h1>
+            <ul>
+                <li><a href="index.html">Главная</a></li>
+                <li><a href="categories.html">Категории</a></li>
+                <li><a href="brands.html">Марки</a></li>
+                <li><a href="about.html">О нас</a></li>
+                <li><a href="contacts.html">Контакты</a></li>
+                <li><a href="cart.html">Корзина</a></li>
+            </ul>
+            <a href="/">На главную</a>
+        </nav>
+    </header>
+
+    <section class="brand-header" style="padding: 2rem; text-align: center;">
+        <img src="ford-logo.png" alt="Toyota" style="height: 100px; margin: 1rem;">
+        <h2>Запчасти для Ford</h2>
+    </section>
+
+    <section class="search-form">
+        <form>
+            <div class="filters-container">
+                <input type="hidden" name="brand" value="Ford">
+                <select name="category" class="filter-select">
+                    <option value="">Все категории</option>
+                    <option>Двигатель</option>
+                    <option>Тормозная система</option>
+                    <option>Электрика</option>
+                </select>
+                <button type="submit" class="btn">Фильтровать</button>
+            </div>
+        </form>
+    </section>
+
+    <main class="catalog-grid">
+        <!-- Пример товара для black betty -->
+        <div class="item-card">
+            <img src="ford-part1.jpg" alt="Фильтр воздушный Ford">
+            <h3>Воздушный фильтр Ford Focus</h3>
+            <p>Артикул: TCF-2020</p>
+            <p>Модели: Ford focus 2003-2006</p>
+            <div class="price">1 800 ₽</div>
+            <button class="btn add-to-cart" 
+                    data-id="ford-001" 
+                    data-name="Воздушный фильтр Ford Focus" 
+                    data-price="1800">
+                В корзину
+            </button>
+        </div>
+    </main>
+
+    <script src="/static/cart.js"></script>
+</body>
+</html>

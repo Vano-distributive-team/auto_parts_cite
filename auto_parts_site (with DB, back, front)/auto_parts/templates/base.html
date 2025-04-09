@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Motuz Motors{% endblock %}</title>
+    <link rel="stylesheet" href="/static/style.css">
+    {% block extra_head %}{% endblock %}
+</head>
+<body>
+    <header>
+        <h1>Motuz Motors</h1>
+    </header>
+    <nav>
+        <a href="/">Главная</a>
+        <a href="/categories/">Категории</a>
+        <a href="/advanced-search/">Расширенный поиск</a>
+        <a href="/cart/" class="cart-link">
+            Корзина
+            <span id="cart-counter" class="cart-counter">0</span>
+        </a>
+        <a href="/contacts/">Контакты</a>
+    </nav>
+    <main>
+        {% block content %}{% endblock %}
+    </main>
+    <footer>
+        <p>&copy; 2025 Motuz Motors. Все права защищены.</p>
+    </footer>
+    <script src="/static/cart.js"></script>
+    {% block extra_js %}{% endblock %}
+</body>
+</html>

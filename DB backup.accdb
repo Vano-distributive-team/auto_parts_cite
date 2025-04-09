@@ -1,0 +1,97 @@
+Название;Артикул;Модели авто;Цена (руб);Аналог;Артикул производителя
+Тормозной диск;TD-001;Toyota Camry 2015-2020, Toyota RAV4 2016-2021;4500;Нет;
+Воздушный фильтр;AF-101;Honda Civic 2012-2017, Honda Accord 2013-2018;1200;Да;MANN C 25 011
+Масляный фильтр;OF-205;Volkswagen Golf 2010-2017, Passat 2011-2018;850;Да;Mahle OC 505
+Свеча зажигания;SPK-307;BMW 3 Series 2012-2019, BMW 5 Series 2013-2020;650;Да;Bosch 0 242 235 644
+Ремень ГРМ;TB-412;Audi A4 2008-2016, Audi A6 2011-2018;7800;Нет;
+Амортизатор;SHK-521;Kia Rio 2011-2017, Hyundai Solaris 2011-2017;5200;Да;KYB 334 328
+Тормозные колодки;BP-608;Nissan Qashqai 2014-2021, Nissan X-Trail 2015-2020;3200;Да;Textar 223 3301
+Аккумулятор;BAT-714;Все модели 60Ah;8900;Нет;
+Лампа фар;HL-809;Mercedes C-Class 2014-2021, E-Class 2016-2020;2300;Да;Osram 64210
+Стекло лобовое;WS-912;Toyota Corolla 2014-2019;12500;Да;Pilkington 123456
+Рулевая тяга;TR-103;Mazda 3 2010-2016, Mazda 6 2012-2018;4100;Да;Febi 34567
+ШРУС;CV-204;Hyundai Tucson 2016-2021, Kia Sportage 2016-2021;6800;Нет;
+Генератор;GEN-306;Volkswagen Polo 2010-2018, Skoda Rapid 2012-2019;14200;Да;Valeo 439 901
+Стартер;STR-407;Renault Logan 2014-2020, Sandero 2013-2020;9800;Да;Denso 228 000
+Топливный насос;FP-508;Ford Focus 2011-2018, Ford Mondeo 2012-2020;7600;Нет;
+Радиатор охлаждения;RAD-609;Chevrolet Cruze 2012-2016, Opel Astra 2013-2018;11200;Да;Nissens 123 456
+Катушка зажигания;IGN-710;Volvo S60 2010-2018, Volvo XC60 2010-2018;3400;Да;Bosch 098 622 101
+Сальник коленвала;CS-811;Subaru Forester 2010-2018, Subaru Outback 2010-2019;1200;Да;Corteco 100 200
+Термостат;THS-912;Peugeot 308 2013-2021, Citroen C4 2014-2020;2900;Да;Wahler 345 678
+Подушка двигателя;EM-013;Toyota Land Cruiser 2008-2021;6300;Нет;
+Трос ручника;HB-114;Skoda Octavia 2013-2020, VW Jetta 2011-2018;1800;Да;Febi 456 789
+Рычаг подвески;CA-215;Mitsubishi Lancer 2010-2017, ASX 2010-2018;4500;Да;Lemforder 123 789
+Шланг тормозной;BH-316;Lexus RX 2010-2015, Lexus NX 2014-2018;2100;Нет;
+Датчик ABS;ABS-417;BMW X5 2013-2019, BMW X3 2014-2021;3800;Да;ATE 123 456
+Сцепление;CL-518;Renault Duster 2012-2020, Nissan Terrano 2013-2020;15400;Да;Luk 123 456
+Пыльник ШРУСа;CVB-619;Kia Optima 2011-2019, Hyundai Sonata 2011-2019;900;Да;Corteco 200 300
+Ремень генератора;AB-720;Toyota Hilux 2011-2020, Toyota Fortuner 2015-2020;1500;Да;Contitech 6PK 1234
+Сайлентблок;SB-821;Volkswagen Tiguan 2011-2017, Skoda Kodiaq 2016-2021;1100;Да;Lemforder 345 678
+Датчик кислорода;O2-922;Mazda CX-5 2012-2017, Mazda CX-9 2013-2019;4900;Да;NGK 123 456
+Фара передняя;HL-023;Ford Kuga 2012-2019, Ford Escape 2013-2019;18700;Нет;
+Задний фонарь;TL-124;Toyota Prius 2010-2015, Toyota Auris 2012-2018;9200;Да;Depo 345 678
+Компрессор кондиционера;AC-225;Mercedes-Benz S-Class 2010-2017;25300;Да;Denso 123 456
+Вентилятор радиатора;FAN-326;Opel Insignia 2009-2017, Chevrolet Malibu 2012-2018;6700;Да;Valeo 456 789
+Датчик температуры;TEMP-427;Hyundai Santa Fe 2013-2018, Kia Sorento 2014-2019;1300;Да;Vemo 123 456
+Тяга стабилизатора;STB-528;Nissan Pathfinder 2012-2019, Nissan Murano 2011-2018;2400;Да;TRW 123 456
+Щетка стеклоочистителя;WB-629;Все модели 60 см;800;Да;Bosch A 123 S
+Подшипник ступицы;HB-730;Volkswagen Passat 2011-2019, Skoda Superb 2011-2019;5200;Да;FAG 123 456
+Трос акселератора;AT-831;Toyota Avensis 2009-2018, Toyota Verso 2009-2018;1900;Да;Febi 345 678
+Крышка ГБЦ;VC-932;BMW 1 Series 2011-2019, BMW 2 Series 2013-2021;8700;Да;Elring 123 456
+Прокладка коллектора;MG-043;Audi Q5 2009-2017, Audi Q7 2010-2018;3400;Да;Victor Reinz 123 456
+Датчик давления масла;OPS-154;Volvo V40 2012-2019, Volvo S80 2010-2016;2100;Да;Hella 123 456
+Ролик натяжителя;TEN-265;Renault Megane 2010-2016, Renault Scenic 2010-2016;1700;Да;INA 123 456
+Кронштейн двигателя;EM-376;Hyundai Elantra 2011-2016, Kia Cerato 2013-2018;3900;Да;Hutchinson 123 456
+Шланг ГУР;PS-487;Lexus IS 2010-2016, Lexus GS 2010-2018;2900;Нет;
+Фильтр салона;CF-598;Chevrolet Captiva 2011-2018, Opel Antara 2011-2018;1500;Да;Mann-Filter CU 23 005
+Датчик детонации;KNK-609;Subaru Impreza 2010-2016, Subaru XV 2012-2018;3200;Да;Denso 123 456
+Помпа ГУР;PSP-710;Mitsubishi Outlander 2010-2018, Pajero Sport 2010-2019;6100;Да;ZF 123 456
+Клапан адсорбера;EVAP-821;Toyota Corolla 2010-2013, Toyota Auris 2010-2015;2300;Да;VDO 123 456
+Датчик распредвала;CPS-932;Ford Fiesta 2010-2017, Ford Fusion 2010-2018;2800;Да;Hitachi 123 456
+Прокладка клапанной крышки;VGC-143;Nissan Juke 2010-2019, Nissan Note 2010-2016;1200;Да;Elring 345 678
+Ремкомплект суппорта;BRK-254;Volkswagen Touareg 2011-2018, Porsche Cayenne 2011-2018;5400;Да;TRW 345 678
+Кронштейн стабилизатора;STB-365;Skoda Yeti 2010-2017, VW Tiguan 2011-2017;1600;Да;Lemforder 456 789
+Датчик скорости;VSS-476;Hyundai i40 2011-2019, Kia Optima 2011-2019;1900;Да;VDO 345 678
+Пыльник рулевой рейки;SRB-587;BMW X1 2010-2015, BMW X3 2010-2017;2100;Да;Corteco 300 400
+Топливный фильтр;FF-698;Renault Kaptur 2016-2020, Renault Arkana 2019-2021;2500;Да;Mahle KL 123
+Свеча накала;GP-709;Mercedes Sprinter 2010-2018, Volkswagen Crafter 2010-2017;1800;Да;Beru 123 456
+Клапан EGR;EGR-810;Audi A3 2010-2013, VW Golf 2010-2013;6900;Да;Pierburg 123 456
+Датчик коленвала;CKP-921;Peugeot 3008 2010-2016, Citroen C5 2010-2017;3100;Да;Valeo 123 456
+Прокладка ГБЦ;HG-032;Opel Mokka 2012-2019, Buick Encore 2013-2019;14300;Да;Victor Reinz 345 678
+Ремень кондиционера;ACB-241;Toyota Highlander 2010-2019, Toyota Sienna 2010-2019;1700;Да;Gates 5PK 1234
+Клапан термостата;THV-352;Mazda 2 2010-2014, Mazda 3 2010-2013;2400;Да;Wahler 456 789
+Датчик АБС задний;ABS-R-463;Honda CR-V 2012-2017, Honda HR-V 2013-2018;2900;Да;Hitachi 345 678
+Фланец выхлопной;EXH-574;Volvo XC90 2010-2015, Volvo XC60 2010-2017;4100;Да;Bosal 123 456
+Кронштейн генератора;GEN-B-685;Chevrolet Aveo 2011-2016, Chevrolet Sonic 2012-2018;2300;Да;Febi 567 890
+Шланг интеркулера;IC-796;Audi A6 2011-2018, Audi A7 2011-2018;3800;Нет;
+Прокладка турбины;TURB-G-807;BMW 535d 2010-2016, BMW 335d 2010-2016;5200;Да;Elring 456 789
+Датчик педали тормоза;BPS-918;Mercedes E-Class 2010-2016, Mercedes CLS 2011-2018;2100;Да;Hella 345 678
+Ролик ремня ГРМ;TB-R-029;Land Rover Range Rover Evoque 2011-2019;3400;Да;INA 345 678
+Клапан вентиляции;PCV-138;Hyundai Genesis 2010-2016, Kia K900 2014-2019;1700;Да;Corteco 400 500
+Кронштейн АКПП;TRN-B-247;Nissan Altima 2010-2018, Nissan Maxima 2010-2015;2900;Да;Hutchinson 345 678
+Датчик уровня масла;OLS-356;Infiniti Q50 2013-2020, Infiniti Q60 2013-2020;2500;Да;Nissan 123 456
+Пыльник амортизатора;SHK-B-465;Suzuki SX4 2010-2016, Suzuki Vitara 2015-2021;900;Да;KYB 123 456
+Клапан продувки;PURGE-574;Lexus RX 2016-2021, Lexus NX 2016-2021;2200;Да;Denso 345 678
+Датчик положения дросселя;TPS-683;Jeep Grand Cherokee 2011-2019, Jeep Wrangler 2011-2018;3100;Да;Mopar 123 456
+Прокладка впускного коллектора;IM-G-792;Ford Explorer 2011-2019, Ford Edge 2011-2018;1900;Да;Fel-Pro 123 456
+Кронштейн помпы;WP-B-801;Volkswagen Amarok 2010-2016, VW Transporter 2010-2015;1600;Да;Febi 678 901
+Датчик давления в шинах;TPMS-910;Porsche Panamera 2010-2016, Porsche Cayenne 2010-2017;6700;Да;Schrader 123 456
+Пыльник ШРУСа внутреннего;CVB-I-021;Toyota RAV4 2013-2018, Toyota Highlander 2014-2019;1100;Да;GKN 123 456
+Клапан холостого хода;IAC-132;Honda Fit 2010-2013, Honda Jazz 2010-2015;2400;Да;Keihin 123 456
+Датчик фазы;VVT-S-243;Subaru Legacy 2010-2014, Subaru Outback 2010-2014;3500;Да;Hitachi 456 789
+Кронштейн турбины;TURB-B-354;Audi Q7 3.0 TDI 2010-2015, VW Touareg 3.0 TDI 2010-2015;4200;Да;Febi 789 012
+Прокладка термостата;TH-G-465;BMW 1 Series 2010-2019, BMW 2 Series 2013-2021;1300;Да;Elring 567 890
+Датчик педали акселератора;APS-576;Mercedes C-Class 2010-2014, Mercedes E-Class 2010-2013;2900;Да;Bosch 345 678
+Клапан управления турбиной;WGV-687;Volvo S60 2010-2018, Volvo V60 2010-2018;3800;Да;Pierburg 345 678
+Пыльник рулевой тяги;TR-B-798;Hyundai Tucson 2010-2015, Kia Sportage 2010-2016;900;Да;Lemforder 567 890
+Датчик температуры ОЖ;ECT-S-809;Chevrolet Cruze 2012-2016, Opel Astra 2012-2018;1500;Да;VDO 456 789
+Кронштейн компрессора кондиционера;AC-B-910;Toyota Land Cruiser 200 2010-2021, Lexus LX 2010-2021;5100;Да;Denso 456 789
+Прокладка масляного насоса;OP-G-019;Nissan X-Trail 2014-2021, Nissan Pathfinder 2013-2021;2100;Да;Nissan 345 678
+Клапан рециркуляции;EGR-V-128;Mitsubishi L200 2010-2015, Mitsubishi Pajero 2010-2019;4700;Да;Mitsubishi 123 456
+Датчик давления наддува;MAP-S-237;Ford Transit 2010-2014, Ford Ranger 2011-2019;3200;Да;Siemens 123 456
+Пыльник шаровой опоры;SB-B-346;Renault Duster 2012-2020, Nissan Terrano 2013-2020;1100;Да;TRW 456 789
+Кронштейн интеркулера;IC-B-455;Audi S4 2010-2016, Audi S5 2010-2016;2900;Нет;
+Датчик положения распредвала;CMP-S-564;Jeep Cherokee 2014-2019, Jeep Compass 2014-2019;3400;Да;Mopar 345 678
+Прокладка клапана PCV;PCV-G-673;Hyundai Santa Fe 2013-2018, Kia Sorento 2014-2019;900;Да;Corteco 500 600
+Кронштейн гидроусилителя;PS-B-782;Toyota Camry 2012-2017, Toyota Avalon 2013-2018;2100;Да;Febi 890 123
+Датчик детонации 2;KNK-S-891;Subaru Forester 2014-2018, Subaru Outback 2015-2019;2900;Да;Denso 567 890

@@ -1,0 +1,30 @@
+{% extends 'base.html' %}
+
+{% block title %}Главная | Motuz Motors{% endblock %}
+
+{% block content %}
+<section class="search-form">
+    <form method="get" action="/search/">
+        <div class="simple-search">
+            <input type="text" name="query" placeholder="Поиск по названию" value="{{ request.GET.query }}">
+            <button type="submit" class="btn">Найти</button>
+        </div>
+    </form>
+</section>
+<section class="catalog-grid">
+    <h2>Случайные запчасти</h2>
+    {% for part in random_parts %}
+    <article class="item-card">
+        <a href="{% url 'product_detail' part.id %}" class="product-link">
+            <h3>{{ part.name }}</h3>
+            <p>Артикул: {{ part.article }}</p>
+            <p>Модели авто: {{ part.car_models }}</p>
+            <p class="price">Цена: {{ part.price }} руб.</p>
+            <p>Аналог: {{ part.is_analog|yesno:"Да,Нет" }}</p>
+        </a>
+    </article>
+    {% empty %}
+    <p>Нет доступных запчастей для отображения.</p>
+    {% endfor %}
+</section>
+{% endblock %}
