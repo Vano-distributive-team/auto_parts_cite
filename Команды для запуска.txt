@@ -1,0 +1,11 @@
+Для себя:
+Обновление БД		python manage.py import_parts
+Проверка доступности БД {	
+python manage.py shell -c "from auto_parts.models import AutoPart; print(f'Количество запчастей в базе: {AutoPart.objects.count()}')"
+}
+
+
+база
+python manage.py makemigrations
+python manage.py migrate
+python manage.py runserver
