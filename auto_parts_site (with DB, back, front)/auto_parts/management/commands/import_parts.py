@@ -4,6 +4,35 @@ from auto_parts.models import AutoPart
 class Command(BaseCommand):
     help = 'Добавление автозапчастей в базу данных'
 
+    def categorize_part(self, name, article):
+        """Определяет категорию запчасти на основе названия и артикула"""
+        name_lower = name.lower()
+        article_prefix = article.split('-')[0] if '-' in article else ''
+        
+        if any(term in name_lower for term in ['двигател', 'помп', 'термостат', 'клапан', 'прокладка гбц']):
+            return 'engine'
+        elif any(term in name_lower for term in ['трансмисс', 'сцеплен', 'кпп', 'акпп']):
+            return 'transmission'
+        elif any(term in name_lower for term in ['тормоз', 'суппорт', 'барабан']):
+            return 'brakes'
+        elif any(term in name_lower for term in ['подвеск', 'амортизатор', 'пружин', 'стабилизатор']):
+            return 'suspension'
+        elif any(term in name_lower for term in ['электрик', 'датчик', 'катушка']):
+            return 'electrical'
+        elif any(term in name_lower for term in ['кузов', 'бампер', 'крыло', 'фара']):
+            return 'body'
+        
+        # Определение по артикулу
+        article_categories = {
+            'ENG': 'engine',
+            'TR': 'transmission',
+            'BR': 'brakes',
+            'SUS': 'suspension',
+            'EL': 'electrical',
+            'BOD': 'body'
+        }
+        return article_categories.get(article_prefix, 'engine')  # engine как категория по умолчанию
+
     def handle(self, *args, **kwargs):
         parts_data = [
             {"name": "Фильтр топливный", "article": "FT-1001", "car_models": "Toyota Corolla 2014-2019, Toyota Auris 2014-2018", "price": 3200, "is_analog": True, "manufacturer_article": "Mahle KL 145"},
@@ -109,6 +138,8 @@ class Command(BaseCommand):
         ]
         
         for part_data in parts_data:
+            category = self.categorize_part(part_data['name'], part_data['article'])
+            part_data['category'] = category
             AutoPart.objects.create(**part_data)
             
         self.stdout.write(self.style.SUCCESS('Data imported successfully'))

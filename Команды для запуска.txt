@@ -4,6 +4,8 @@
 python manage.py shell -c "from auto_parts.models import AutoPart; print(f'Количество запчастей в базе: {AutoPart.objects.count()}')"
 }
 
+Команда обновления, чтобы избежать дубликатов
+cd "d:\motuz motors — раб копия\auto_parts_cite\auto_parts_site (with DB, back, front)" && python manage.py shell -c "from auto_parts.models import AutoPart; AutoPart.objects.all().delete()" && python manage.py import_parts
 
 база
 python manage.py makemigrations

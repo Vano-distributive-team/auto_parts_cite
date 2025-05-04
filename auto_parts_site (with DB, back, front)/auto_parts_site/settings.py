@@ -31,6 +31,9 @@ MIDDLEWARE = [
 
 ROOT_URLCONF = 'auto_parts_site.urls'
 
+LOGIN_REDIRECT_URL = 'index'
+LOGOUT_REDIRECT_URL = 'index'
+
 TEMPLATES = [
     {
         'BACKEND': 'django.template.backends.django.DjangoTemplates',

@@ -1,60 +1,43 @@
-<!DOCTYPE html>
-<html lang="ru">
-<head>
-    <meta charset="UTF-8">
-    <title>Результаты поиска | Motuz Motors</title>
-    <link rel="stylesheet" href="style.css">
-</head>
-<body>
-    <header>
-        <nav>
-            <h1>Motuz Motors</h1>
-            <ul>
-                <li><a href="index.html">Главная</a></li>
-                <li><a href="categories.html">Категории</a></li>
-                <li><a href="brands.html">Марки</a></li>
-                <li><a href="about.html">О нас</a></li>
-                <li><a href="contacts.html">Контакты</a></li>
-                <li><a href="cart.html">Корзина</a></li>
-            </ul>
-        </nav>
-    </header>
+{% extends 'base.html' %}
 
-    <section class="search-form">
-        <form action="search-results.html" method="GET">
-            <!-- нада такую же форму поиска как на главной -->
-        </form>
-    </section>
+{% block title %}
+    {% if category %}
+        {{ category|title }} - Motuz Motors
+    {% else %}
+        Все запчасти - Motuz Motors
+    {% endif %}
+{% endblock %}
 
-    <section class="search-meta" style="padding: 1rem 2rem;">
-        <h2>Найдено 15 товаров по запросу: "Тормозные колодки"</h2>
-        <div class="sorting" style="margin-top: 1rem;">
-            <label>Сортировать:</label>
-            <select class="filter-select">
-                <option value="price_asc">По возрастанию цены</option>
-                <option value="price_desc">По убыванию цены</option>
-                <option value="rating">По рейтингу</option>
-            </select>
-        </div>
-    </section>
+{% block content %}
+<section class="parts-list">
+    <div class="parts-list-header">
+        <a href="{% url 'categories' %}" class="back-button">← Назад к категориям</a>
+        <h2>
+            {% if category %}
+                Запчасти категории: {{ category|title }}
+            {% else %}
+                Все запчасти
+            {% endif %}
+        </h2>
+    </div>
 
-    <main class="catalog-grid">
-        <!-- Пример результатов поиска -->
-        <div class="item-card">
-            <img src="search-result1.jpg" alt="Тормозные колодки">
-            <h3>Тормозные колодки Brembo</h3>
-            <p>Артикул: BR-1234</p>
-            <p>Марки: Audi, BMW, Mercedes</p>
-            <div class="price">3 200 ₽</div>
-            <button class="btn add-to-cart" 
-                    data-id="br-1234" 
-                    data-name="Тормозные колодки Brembo" 
-                    data-price="3200">
-                В корзину
-            </button>
-        </div>
-    </main>
-
-    <script src="/static/cart.js"></script>
-</body>
-</html>
+    <div class="catalog-grid">
+        {% for part in parts %}
+        <article class="item-card">
+            <a href="{% url 'product_detail' part.id %}" class="product-link">
+                {% if part.image %}
+                    <img src="{{ part.image.url }}" alt="{{ part.name }}">
+                {% endif %}
+                <h3>{{ part.name }}</h3>
+                <p>Артикул: {{ part.article }}</p>
+                <p>Модели авто: {{ part.car_models }}</p>
+                <p class="price">Цена: {{ part.price }} руб.</p>
+                <p>Аналог: {{ part.is_analog|yesno:"Да,Нет" }}</p>
+            </a>
+        </article>
+        {% empty %}
+        <p>В данной категории пока нет запчастей.</p>
+        {% endfor %}
+    </div>
+</section>
+{% endblock %}
