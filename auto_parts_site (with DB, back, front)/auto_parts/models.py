@@ -1,4 +1,5 @@
 from django.db import models
+from django.templatetags.static import static
 
 class AutoPart(models.Model):
     CATEGORY_CHOICES = [
@@ -21,3 +22,8 @@ class AutoPart(models.Model):
 
     def __str__(self):
         return f"{self.name} ({self.article})"
+
+    def get_image_url(self):
+        if self.image and hasattr(self.image, 'url'):
+            return self.image.url
+        return static('default-part.svg')

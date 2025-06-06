@@ -20,11 +20,10 @@
                     </div>
                 </a>
             </div>
-            <div class="auth-container">
-                {% if user.is_authenticated %}
+            <div class="auth-container">                {% if user.is_authenticated %}
                     <div class="user-menu">
-                        <button class="auth-btn">{{ user.username }} ▼</button>
-                        <div class="user-dropdown">
+                        <button class="auth-btn" id="profileButton">{{ user.username }} ▼</button>
+                        <div class="user-dropdown" id="profileDropdown">
                             <a href="{% url 'logout' %}">Выйти</a>
                         </div>
                     </div>
@@ -106,9 +105,9 @@
     </main>
     <footer>
         <p>&copy; 2025 Motuz Motors. Все права защищены.</p>
-    </footer>
-    <script src="/static/cart.js"></script>
+    </footer>    <script src="/static/cart.js"></script>
     <script src="/static/auth.js"></script>
+    <script src="/static/profile-dropdown.js"></script>
     {% block extra_js %}{% endblock %}
 </body>
 </html>
