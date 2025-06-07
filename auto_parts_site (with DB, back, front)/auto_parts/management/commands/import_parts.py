@@ -3,23 +3,23 @@ from auto_parts.models import AutoPart
 
 class Command(BaseCommand):
     help = 'Добавление автозапчастей в базу данных'
-
+    
     def categorize_part(self, name, article):
         """Определяет категорию запчасти на основе названия и артикула"""
         name_lower = name.lower()
         article_prefix = article.split('-')[0] if '-' in article else ''
         
-        if any(term in name_lower for term in ['двигател', 'помп', 'термостат', 'клапан', 'прокладка гбц']):
+        if any(term in name_lower for term in ['двигател', 'помп', 'термостат', 'клапан', 'прокладка гбц', 'поршень', 'распредвал', 'коленвал', 'грм', 'масляный', 'воздушный фильтр', 'турбина', 'интеркулер']):
             return 'engine'
-        elif any(term in name_lower for term in ['трансмисс', 'сцеплен', 'кпп', 'акпп']):
+        elif any(term in name_lower for term in ['трансмисс', 'сцеплен', 'кпп', 'акпп', 'мкпп', 'шрус', 'привод', 'раздатка', 'дифференциал', 'корзина сцепления', 'маховик']):
             return 'transmission'
-        elif any(term in name_lower for term in ['тормоз', 'суппорт', 'барабан']):
+        elif any(term in name_lower for term in ['тормоз', 'суппорт', 'барабан', 'колодки', 'диск тормозной', 'шланг тормозной', 'цилиндр тормозной', 'усилитель тормозов']):
             return 'brakes'
-        elif any(term in name_lower for term in ['подвеск', 'амортизатор', 'пружин', 'стабилизатор']):
+        elif any(term in name_lower for term in ['подвеск', 'амортизатор', 'пружин', 'стабилизатор', 'рычаг', 'шаровая опора', 'сайлентблок', 'ступица', 'подшипник ступицы', 'тяга']):
             return 'suspension'
-        elif any(term in name_lower for term in ['электрик', 'датчик', 'катушка']):
+        elif any(term in name_lower for term in ['электрик', 'датчик', 'катушка', 'генератор', 'стартер', 'реле', 'предохранитель', 'фара', 'фонарь', 'лампа', 'проводка']):
             return 'electrical'
-        elif any(term in name_lower for term in ['кузов', 'бампер', 'крыло', 'фара']):
+        elif any(term in name_lower for term in ['кузов', 'бампер', 'крыло', 'капот', 'дверь', 'зеркало', 'стекло', 'фара', 'решетка', 'молдинг', 'уплотнитель']):
             return 'body'
         
         # Определение по артикулу
@@ -35,7 +35,7 @@ class Command(BaseCommand):
 
     def handle(self, *args, **kwargs):
         parts_data = [
-            {"name": "Фильтр топливный", "article": "FT-1001", "car_models": "Toyota Corolla 2014-2019, Toyota Auris 2014-2018", "price": 3200, "is_analog": True, "manufacturer_article": "Mahle KL 145"},
+            {"name": "Поршень двигателя", "article": "ENG-2001", "car_models": "BMW M5 F90 2018-2023", "price": 15000, "is_analog": True, "manufacturer_article": "Mahle 234-567"},
             {"name": "Датчик давления масла", "article": "OPS-1002", "car_models": "VW Golf 2012-2020, VW Passat 2012-2019", "price": 2100, "is_analog": True, "manufacturer_article": "Hella 234 567"},
             {"name": "Подшипник колеса", "article": "WB-1003", "car_models": "Hyundai Solaris 2011-2017, Kia Rio 2011-2017", "price": 3800, "is_analog": True, "manufacturer_article": "SKF 123 456"},
             {"name": "Термостат", "article": "TH-1004", "car_models": "BMW 5 Series 2010-2016, BMW 7 Series 2012-2018", "price": 4500, "is_analog": True, "manufacturer_article": "Wahler 567 890"},
@@ -134,7 +134,165 @@ class Command(BaseCommand):
             {"name": "Прокладка турбины", "article": "TURB-G-1097", "car_models": "Mercedes-Benz E-Class 2010-2016, CLS 2011-2018", "price": 5900, "is_analog": True, "manufacturer_article": "Elring 234 567"},
             {"name": "Датчик педали тормоза", "article": "BPS-1098", "car_models": "Toyota Camry 2012-2017, Avalon 2013-2018", "price": 2400, "is_analog": True, "manufacturer_article": "Hella 567 890"},
             {"name": "Ролик ремня ГРМ", "article": "TB-R-1099", "car_models": "Volvo XC60 2010-2017, XC90 2010-2015", "price": 2800, "is_analog": True, "manufacturer_article": "INA 678 901"},
-            {"name": "Клапан вентиляции", "article": "PCV-1100", "car_models": "Audi A4 2012-2016, A5 2012-2016", "price": 2000, "is_analog": True, "manufacturer_article": "Corteco 1100 1200"}
+            {"name": "Клапан вентиляции", "article": "PCV-1100", "car_models": "Audi A4 2012-2016, A5 2012-2016", "price": 2000, "is_analog": True, "manufacturer_article": "Corteco 1100 1200"},
+            
+            # Новые детали для категории engine
+            {"name": "Поршень двигателя", "article": "ENG-2001", "car_models": "BMW M5 F90 2018-2023", "price": 15000, "is_analog": True, "manufacturer_article": "Mahle 234-567"},
+            {"name": "Распределительный вал", "article": "ENG-2002", "car_models": "Mercedes-Benz C63 AMG 2015-2021", "price": 45000, "is_analog": True, "manufacturer_article": "Febi 789-012"},
+            {"name": "Турбина", "article": "ENG-2003", "car_models": "Audi RS6 2020-2023", "price": 120000, "is_analog": True, "manufacturer_article": "Garrett GTX3582R"},
+            {"name": "Коленчатый вал", "article": "ENG-2004", "car_models": "Porsche 911 GT3 2021-2023", "price": 180000, "is_analog": True, "manufacturer_article": "Genuine P-12345"},
+            
+            # Новые детали для категории transmission
+            {"name": "Коробка передач МКПП", "article": "TR-2001", "car_models": "Toyota Supra A90 2019-2023", "price": 250000, "is_analog": False, "manufacturer_article": ""},
+            {"name": "Дифференциал спортивный", "article": "TR-2002", "car_models": "Nissan GT-R R35 2020-2023", "price": 180000, "is_analog": True, "manufacturer_article": "Quaife QDF7Z"},
+            {"name": "Маховик облегченный", "article": "TR-2003", "car_models": "Honda Civic Type R 2022-2023", "price": 45000, "is_analog": True, "manufacturer_article": "Exedy GF-R"},
+            {"name": "Привод правый", "article": "TR-2004", "car_models": "Subaru WRX STI 2019-2023", "price": 35000, "is_analog": True, "manufacturer_article": "GKN 456-789"},
+            
+            # Новые детали для категории brakes
+            {"name": "Тормозной суппорт Brembo", "article": "BR-2001", "car_models": "Ferrari F8 Tributo 2020-2023", "price": 85000, "is_analog": False, "manufacturer_article": ""},
+            {"name": "Карбон-керамические тормозные диски", "article": "BR-2002", "car_models": "Lamborghini Huracan 2020-2023", "price": 150000, "is_analog": True, "manufacturer_article": "Brembo CCM-R"},
+            {"name": "Тормозные колодки спортивные", "article": "BR-2003", "car_models": "McLaren 720S 2019-2023", "price": 25000, "is_analog": True, "manufacturer_article": "Pagid RS-29"},
+            {"name": "Главный тормозной цилиндр", "article": "BR-2004", "car_models": "Porsche Cayman GT4 2021-2023", "price": 35000, "is_analog": True, "manufacturer_article": "ATE 345-678"},
+            
+            # Новые детали для категории suspension
+            {"name": "Амортизаторы регулируемые", "article": "SUS-2001", "car_models": "BMW M3 G80 2021-2023", "price": 120000, "is_analog": True, "manufacturer_article": "KW V3"},
+            {"name": "Рычаги передней подвески усиленные", "article": "SUS-2002", "car_models": "Mercedes-AMG A45 2020-2023", "price": 45000, "is_analog": True, "manufacturer_article": "Lemforder 901-234"},
+            {"name": "Стабилизатор поперечной устойчивости", "article": "SUS-2003", "car_models": "Audi RS3 2021-2023", "price": 28000, "is_analog": True, "manufacturer_article": "H&R 567-890"},
+            {"name": "Ступица усиленная", "article": "SUS-2004", "car_models": "Toyota GR Yaris 2020-2023", "price": 32000, "is_analog": True, "manufacturer_article": "SKF XL-789"},
+            
+            # Новые детали для категории electrical
+            {"name": "Блок управления двигателем", "article": "EL-2001", "car_models": "Volkswagen Golf R 2021-2023", "price": 85000, "is_analog": False, "manufacturer_article": ""},
+            {"name": "Генератор повышенной мощности", "article": "EL-2002", "car_models": "Ford Mustang GT 2021-2023", "price": 45000, "is_analog": True, "manufacturer_article": "Denso 234-567"},
+            {"name": "Комплект светодиодной оптики", "article": "EL-2003", "car_models": "Lexus LC500 2021-2023", "price": 120000, "is_analog": True, "manufacturer_article": "Hella Matrix LED"},
+            {"name": "Датчик кислорода широкополосный", "article": "EL-2004", "car_models": "Mitsubishi Lancer Evolution X 2015", "price": 15000, "is_analog": True, "manufacturer_article": "Bosch LSU 4.9"},
+            
+            # Новые детали для категории body
+            {"name": "Капот карбоновый", "article": "BOD-2001", "car_models": "Nissan 370Z 2020-2023", "price": 180000, "is_analog": True, "manufacturer_article": "Seibon CF-NS"},
+            {"name": "Крылья расширенные", "article": "BOD-2002", "car_models": "Subaru BRZ 2022-2023", "price": 85000, "is_analog": True, "manufacturer_article": "Rocket Bunny V2"},
+            {"name": "Бампер передний спортивный", "article": "BOD-2003", "car_models": "Honda S2000 2009", "price": 65000, "is_analog": True, "manufacturer_article": "Mugen RR"},
+            {"name": "Двери облегченные", "article": "BOD-2004", "car_models": "Mazda RX-7 FD3S", "price": 120000, "is_analog": True, "manufacturer_article": "RE Amemiya GT"}
+        ]
+        
+        # Продолжение двигателя (Engine)
+        parts_data += [
+            {"name": "Блок цилиндров", "article": "ENG-3001", "car_models": "BMW M5 F90 2020-2023", "price": 450000, "is_analog": False, "manufacturer_article": "BMW 11112222333"},
+            {"name": "Головка блока цилиндров", "article": "ENG-3002", "car_models": "Mercedes-AMG C63 2021-2023", "price": 280000, "is_analog": False, "manufacturer_article": "MB A1234567890"},
+            {"name": "Комплект поршневых колец", "article": "ENG-3003", "car_models": "Audi RS6 2021-2023", "price": 45000, "is_analog": True, "manufacturer_article": "Mahle 41234567"},
+            {"name": "Масляный насос высокопроизводительный", "article": "ENG-3004", "car_models": "Porsche 911 GT3 2022-2023", "price": 65000, "is_analog": True, "manufacturer_article": "Bosch 0986437110"},
+            {"name": "Комплект прокладок двигателя", "article": "ENG-3005", "car_models": "Toyota Supra A90 2020-2023", "price": 28000, "is_analog": True, "manufacturer_article": "Victor Reinz 553690"},
+            {"name": "Турбокомпрессор", "article": "ENG-3006", "car_models": "Nissan GT-R R35 2021-2023", "price": 180000, "is_analog": True, "manufacturer_article": "Garrett GTX3584RS"},
+            {"name": "Интеркулер фронтальный", "article": "ENG-3007", "car_models": "Mitsubishi Lancer Evolution X", "price": 85000, "is_analog": True, "manufacturer_article": "HKS 13001-AM006"},
+            {"name": "Коленвал кованый", "article": "ENG-3008", "car_models": "Subaru WRX STI 2020-2023", "price": 145000, "is_analog": True, "manufacturer_article": "Brian Crower BC0010"},
+            {"name": "Шатуны усиленные", "article": "ENG-3009", "car_models": "Honda Civic Type R 2022-2023", "price": 68000, "is_analog": True, "manufacturer_article": "Carrillo PRO-H"},
+            {"name": "Маховик облегченный", "article": "ENG-3010", "car_models": "Ford Mustang GT 2021-2023", "price": 42000, "is_analog": True, "manufacturer_article": "Spec SF46A"},
+        ]
+
+        # Новые детали для категории transmission
+        parts_data += [
+            {"name": "КПП спортивная секвентальная", "article": "TR-3001", "car_models": "BMW M4 G82 2021-2023", "price": 850000, "is_analog": False, "manufacturer_article": "Drenth DG400"},
+            {"name": "Сцепление керамическое", "article": "TR-3002", "car_models": "Porsche 911 GT3 RS 2022-2023", "price": 120000, "is_analog": True, "manufacturer_article": "Sachs Performance 88105"},
+            {"name": "Дифференциал самоблокирующийся", "article": "TR-3003", "car_models": "Mercedes-AMG GT 2021-2023", "price": 165000, "is_analog": True, "manufacturer_article": "Quaife ATB"},
+            {"name": "Карданный вал карбоновый", "article": "TR-3004", "car_models": "Audi RS7 2021-2023", "price": 180000, "is_analog": True, "manufacturer_article": "DriveShaft Shop CFRS7"},
+            {"name": "ШРУС усиленный", "article": "TR-3005", "car_models": "Volkswagen Golf R 2022-2023", "price": 25000, "is_analog": True, "manufacturer_article": "GKN Lobro 304589"},
+        ]
+
+        # Новые детали для категории brakes
+        parts_data += [
+            {"name": "Суппорты Brembo GT", "article": "BR-3001", "car_models": "Ferrari F8 Tributo 2021-2023", "price": 245000, "is_analog": False, "manufacturer_article": "Brembo XYZ789"},
+            {"name": "Диски тормозные перфорированные", "article": "BR-3002", "car_models": "Lamborghini Huracan 2021-2023", "price": 85000, "is_analog": True, "manufacturer_article": "AP Racing CP5200"},
+            {"name": "Колодки карбон-керамические", "article": "BR-3003", "car_models": "McLaren 720S 2021-2023", "price": 45000, "is_analog": True, "manufacturer_article": "Pagid RSL"},
+            {"name": "Тормозные шланги в оплетке", "article": "BR-3004", "car_models": "Porsche GT3 RS 2022-2023", "price": 12000, "is_analog": True, "manufacturer_article": "Goodridge G-Stop"},
+            {"name": "Главный тормозной цилиндр Tilton", "article": "BR-3005", "car_models": "BMW M8 Competition 2022-2023", "price": 38000, "is_analog": True, "manufacturer_article": "Tilton 75-series"},
+        ]
+
+        # Новые детали для категории suspension
+        parts_data += [
+            {"name": "Койловеры регулируемые", "article": "SUS-3001", "car_models": "BMW M3 G80 2021-2023", "price": 185000, "is_analog": True, "manufacturer_article": "KW Variant 3"},
+            {"name": "Стабилизаторы жесткие", "article": "SUS-3002", "car_models": "Porsche Cayman GT4 2022-2023", "price": 45000, "is_analog": True, "manufacturer_article": "H&R 33509-2"},
+            {"name": "Рычаги регулируемые", "article": "SUS-3003", "car_models": "Mercedes-AMG C63 2021-2023", "price": 68000, "is_analog": True, "manufacturer_article": "SPL PRO V3"},
+            {"name": "Сайлентблоки полиуретановые", "article": "SUS-3004", "car_models": "Audi RS5 2021-2023", "price": 15000, "is_analog": True, "manufacturer_article": "SuperPro SPF3352K"},
+            {"name": "Ступицы усиленные", "article": "SUS-3005", "car_models": "Nissan GT-R R35 2021-2023", "price": 42000, "is_analog": True, "manufacturer_article": "ARP 100-7708"},
+        ]
+
+        # Новые детали для категории electrical
+        parts_data += [
+            {"name": "Блок управления двигателем MoTeC", "article": "EL-3001", "car_models": "Universal Racing", "price": 250000, "is_analog": False, "manufacturer_article": "MoTeC M150"},
+            {"name": "Проводка спортивная", "article": "EL-3002", "car_models": "BMW M4 GT3 2022-2023", "price": 85000, "is_analog": True, "manufacturer_article": "Mil-Spec Automotive"},
+            {"name": "Датчики AiM", "article": "EL-3003", "car_models": "Universal Racing", "price": 45000, "is_analog": True, "manufacturer_article": "AiM Sports LCD"},
+            {"name": "Аккумулятор гоночный", "article": "EL-3004", "car_models": "Universal Racing", "price": 35000, "is_analog": True, "manufacturer_article": "Braille B128"},
+            {"name": "Генератор высокой мощности", "article": "EL-3005", "car_models": "Ford Mustang GT 2021-2023", "price": 42000, "is_analog": True, "manufacturer_article": "Powermaster 8-8468"},
+        ]
+
+        # Новые детали для категории body
+        parts_data += [
+            {"name": "Капот карбоновый", "article": "BOD-3001", "car_models": "BMW M4 G82 2021-2023", "price": 180000, "is_analog": True, "manufacturer_article": "Seibon CF-BM4"},
+            {"name": "Крылья широкие", "article": "BOD-3002", "car_models": "Porsche 911 GT3 2022-2023", "price": 245000, "is_analog": True, "manufacturer_article": "Prior Design PD1"},
+            {"name": "Спойлер GT", "article": "BOD-3003", "car_models": "Mercedes-AMG GT 2021-2023", "price": 85000, "is_analog": True, "manufacturer_article": "RevoZport AMG-GT"},
+            {"name": "Бампер аэродинамический", "article": "BOD-3004", "car_models": "Audi RS6 2021-2023", "price": 120000, "is_analog": True, "manufacturer_article": "Caractere CRS6"},
+            {"name": "Диффузор карбоновый", "article": "BOD-3005", "car_models": "Ferrari F8 2021-2023", "price": 165000, "is_analog": True, "manufacturer_article": "Novitec F8-DIFF"},
+        ]
+
+        # Продолжение двигателя (Engine)
+        parts_data += [
+            {"name": "Распредвал тюнинг", "article": "ENG-3011", "car_models": "Nissan Skyline R34 GT-R", "price": 75000, "is_analog": True, "manufacturer_article": "HKS 2202-RN002"},
+            {"name": "Форсунки высокопроизводительные", "article": "ENG-3012", "car_models": "Mitsubishi Lancer Evo X", "price": 45000, "is_analog": True, "manufacturer_article": "Injector Dynamics ID1300x"},
+            {"name": "Клапаны титановые", "article": "ENG-3013", "car_models": "Honda S2000", "price": 85000, "is_analog": True, "manufacturer_article": "Ferrea 6000 Series"},
+            {"name": "Поршни кованые", "article": "ENG-3014", "car_models": "Subaru Impreza WRX STI", "price": 95000, "is_analog": True, "manufacturer_article": "JE Pistons 278932"},
+            {"name": "Помпа усиленная", "article": "ENG-3015", "car_models": "Toyota Supra MK4", "price": 35000, "is_analog": True, "manufacturer_article": "GReddy WP"},
+        ]
+
+        # Продолжение трансмиссии (Transmission)
+        parts_data += [
+            {"name": "Коробка передач секвентальная", "article": "TR-3006", "car_models": "BMW E46 M3", "price": 450000, "is_analog": True, "manufacturer_article": "Samsonas G400"},
+            {"name": "Маховик облегченный", "article": "TR-3007", "car_models": "Porsche 911 GT3", "price": 85000, "is_analog": True, "manufacturer_article": "SPEC SF-01"},
+            {"name": "Сцепление многодисковое", "article": "TR-3008", "car_models": "Nissan GT-R R35", "price": 150000, "is_analog": True, "manufacturer_article": "OS Giken R35GT"},
+            {"name": "Дифференциал карбоновый", "article": "TR-3009", "car_models": "Ferrari 458 Italia", "price": 280000, "is_analog": True, "manufacturer_article": "Drexler Formula"},
+            {"name": "Привод усиленный", "article": "TR-3010", "car_models": "Audi RS4", "price": 65000, "is_analog": True, "manufacturer_article": "DSSport Pro5.9"},
+        ]
+
+        # Продолжение тормозов (Brakes)
+        parts_data += [
+            {"name": "Суппорты 8-поршневые", "article": "BR-3006", "car_models": "Lamborghini Aventador", "price": 320000, "is_analog": True, "manufacturer_article": "AP Racing CP9660"},
+            {"name": "Диски карбон-керамические", "article": "BR-3007", "car_models": "McLaren P1", "price": 450000, "is_analog": True, "manufacturer_article": "Surface Transforms"},
+            {"name": "Колодки гоночные", "article": "BR-3008", "car_models": "Porsche 911 GT2 RS", "price": 65000, "is_analog": True, "manufacturer_article": "Endless MX72"},
+            {"name": "Тормозные магистрали", "article": "BR-3009", "car_models": "Mercedes-AMG GT Black Series", "price": 25000, "is_analog": True, "manufacturer_article": "HEL Performance"},
+            {"name": "Вакуумный усилитель спортивный", "article": "BR-3010", "car_models": "BMW M5 CS", "price": 85000, "is_analog": True, "manufacturer_article": "Tilton 75-series"},
+        ]
+
+        # Продолжение подвески (Suspension)
+        parts_data += [
+            {"name": "Амортизаторы гоночные", "article": "SUS-3006", "car_models": "Porsche GT3 RS", "price": 250000, "is_analog": True, "manufacturer_article": "Öhlins TTX"},
+            {"name": "Пружины титановые", "article": "SUS-3007", "car_models": "Ferrari 488 Pista", "price": 120000, "is_analog": True, "manufacturer_article": "Swift Spec-R"},
+            {"name": "Рычаги кованые", "article": "SUS-3008", "car_models": "Audi R8", "price": 85000, "is_analog": True, "manufacturer_article": "Wisefab FD"},
+            {"name": "Стабилизаторы карбоновые", "article": "SUS-3009", "car_models": "McLaren 765LT", "price": 150000, "is_analog": True, "manufacturer_article": "AST 5100"},
+            {"name": "Подшипники керамические", "article": "SUS-3010", "car_models": "Nissan GT-R Nismo", "price": 45000, "is_analog": True, "manufacturer_article": "SKF Racing"},
+        ]
+
+        # Продолжение электрики (Electrical)
+        parts_data += [
+            {"name": "ECU спортивный", "article": "EL-3006", "car_models": "Universal Racing", "price": 180000, "is_analog": True, "manufacturer_article": "Link Thunder"},
+            {"name": "Датчики телеметрии", "article": "EL-3007", "car_models": "Universal Racing", "price": 95000, "is_analog": True, "manufacturer_article": "AiM EVO5"},
+            {"name": "Система зажигания", "article": "EL-3008", "car_models": "Universal Racing", "price": 65000, "is_analog": True, "manufacturer_article": "MSD Pro-Mag"},
+            {"name": "Проводка облегченная", "article": "EL-3009", "car_models": "Universal Racing", "price": 120000, "is_analog": True, "manufacturer_article": "Racepack G4"},
+            {"name": "Батарея литиевая", "article": "EL-3010", "car_models": "Universal Racing", "price": 45000, "is_analog": True, "manufacturer_article": "Antigravity ATX30"},
+        ]
+
+        # Продолжение кузова (Body)
+        parts_data += [
+            {"name": "Обвес полный карбон", "article": "BOD-3006", "car_models": "Porsche GT3", "price": 850000, "is_analog": True, "manufacturer_article": "TechArt GTR"},
+            {"name": "Двери гоночные", "article": "BOD-3007", "car_models": "BMW M4 GT3", "price": 350000, "is_analog": True, "manufacturer_article": "Beste GT3"},
+            {"name": "Крыша карбоновая", "article": "BOD-3008", "car_models": "Mercedes-AMG GT", "price": 280000, "is_analog": True, "manufacturer_article": "Brabus CF"},
+            {"name": "Антикрыло активное", "article": "BOD-3009", "car_models": "McLaren 720S", "price": 450000, "is_analog": True, "manufacturer_article": "Vorsteiner VRS"},
+            {"name": "Капот вентилируемый", "article": "BOD-3010", "car_models": "Audi RS6", "price": 220000, "is_analog": True, "manufacturer_article": "ABT Aero"},
+        ]
+
+        # Специальные гоночные компоненты
+        parts_data += [
+            {"name": "Каркас безопасности титановый", "article": "RACE-3001", "car_models": "Universal Racing", "price": 450000, "is_analog": False, "manufacturer_article": "Custom Race"},
+            {"name": "Система пожаротушения", "article": "RACE-3002", "car_models": "Universal Racing", "price": 85000, "is_analog": True, "manufacturer_article": "OMP CESST1"},
+            {"name": "Топливная система гоночная", "article": "RACE-3003", "car_models": "Universal Racing", "price": 180000, "is_analog": True, "manufacturer_article": "ATL Saver"},
+            {"name": "Сиденье карбоновое", "article": "RACE-3004", "car_models": "Universal Racing", "price": 250000, "is_analog": True, "manufacturer_article": "Recaro P1300GT"},
+            {"name": "Система быстрой заправки", "article": "RACE-3005", "car_models": "Universal Racing", "price": 120000, "is_analog": True, "manufacturer_article": "Stäubli RFF"},
         ]
         
         for part_data in parts_data:

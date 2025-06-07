@@ -1,4 +1,5 @@
 {% extends 'base.html' %}
+{% load static %}
 
 {% block title %}{{ part.name }} | Motuz Motors{% endblock %}
 
@@ -9,11 +10,11 @@
     </div>
     <section class="product-detail">
         <div class="product-image">
-            {% if part.image %}
-                <img src="{{ part.image.url }}" alt="{{ part.name }}">
-            {% else %}
-                <img src="/static/default-part.jpg" alt="Изображение отсутствует">
-            {% endif %}
+            <div class="part-image">
+                <img src="{{ part.get_image_url }}" alt="{{ part.name }}"
+                     onerror="this.src='{% static 'default-part.svg' %}'"
+                     class="product-image">
+            </div>
         </div>
         <div class="product-info">
             <h1>{{ part.name }}</h1>
