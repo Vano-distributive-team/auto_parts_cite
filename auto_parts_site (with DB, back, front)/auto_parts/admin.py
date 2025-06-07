@@ -1,6 +1,7 @@
 from django.contrib import admin
 from .models import AutoPart
 
+
 @admin.register(AutoPart)
 class AutoPartAdmin(admin.ModelAdmin):
     list_display = ('name', 'article', 'category', 'price', 'is_analog')
