@@ -100,6 +100,8 @@ class AutoPartModelTest(TestCase):
         )
         self.assertTrue(part.image.name.startswith("parts_images/"))
 
+        part.image.delete()
+
     def test_default_values(self):
         part = AutoPart.objects.create(
             name="Default Test", article="DEF-001", car_models="Test", price=500.00
