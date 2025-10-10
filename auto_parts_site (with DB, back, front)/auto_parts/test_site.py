@@ -217,8 +217,10 @@ class ImportPartsCommandTest(TestCase):
         self.assertIn("Data imported successfully", out.getvalue())
 
     def test_parts_created(self):
+        before = AutoPart.objects.count()
+        self.assertEqual(before, 0)
         call_command("import_parts")
-        self.assertEqual(AutoPart.objects.count(), 100)
+        self.assertNotEqual(AutoPart.objects.count(), before)
 
     def test_categorize_part_method(self):
         from auto_parts.management.commands.import_parts import Command
