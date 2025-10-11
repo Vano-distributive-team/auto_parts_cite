@@ -2,9 +2,9 @@ name: CI
 
 on:
   push:
-    branches: [ "github-actions-integration" ]
+    branches: [ "main" ]
   pull_request:
-    branches: [ "github-actions-integration" ]
+    branches: [ "main" ]
 
 jobs:
   build:
@@ -13,7 +13,7 @@ jobs:
     strategy:
       max-parallel: 4
       matrix:
-        python-version: [3.11]
+        python-version: [3.11]  # Other versions can be added. Btw, 3.13 currently fails due to outdated packages.
 
     steps:
     - uses: actions/checkout@v5
