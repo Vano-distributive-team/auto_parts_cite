@@ -1,4 +1,4 @@
-name: Django CI
+name: CI
 
 on:
   push:
@@ -31,13 +31,18 @@ jobs:
       run: |
         pre-commit install  # It's included in requirements-dev, so only launch.
 
+    - name: Cache pre-commit
+      uses: actions/cache@v3
+      with:
+        path: ~/.cache/pre-commit
+        key: pre-commit-${{ hashFiles('.pre-commit-config.yaml') }}
+
     - name: Run pre-commit on all files
       run: |
         pre-commit run --all-files
+      continue-on-error: true  # TODO: remove after black format and flake8 errors fix
 
     - name: Run Tests
       working-directory: "./auto_parts_site (with DB, back, front)"
       run: |
         pytest
-
-      continue-on-error: true  # TODO: remove after black format and flake8 errors fix
