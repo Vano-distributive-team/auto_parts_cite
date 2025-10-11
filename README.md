@@ -24,5 +24,5 @@
 	2. `source ./env/bin/activate`
 	2. `pip install -r requirements-dev.txt`
 3. Установить `pre-commit`: `pre-commit install`
-4. Запустить `pytest --looponfail` из папки "auto_parts_site (with DB, back, front)".
+4. Запустить `pytest --looponfail` или `pytest -f` из папки "auto_parts_site (with DB, back, front)".
 5. Писать код по TDD, где применимо.
