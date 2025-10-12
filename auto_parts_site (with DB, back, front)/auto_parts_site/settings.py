@@ -52,7 +52,7 @@ LOGOUT_REDIRECT_URL = "index"
 TEMPLATES = [
     {
         "BACKEND": "django.template.backends.django.DjangoTemplates",
-        "DIRS": [BASE_DIR / "auto_parts_cite"],
+        "DIRS": [os.path.join(BASE_DIR, "auto_parts_cite")],
         "APP_DIRS": True,
         "OPTIONS": {
             "context_processors": [
@@ -70,7 +70,7 @@ WSGI_APPLICATION = "auto_parts_site.wsgi.application"
 DATABASES = {
     "default": {
         "ENGINE": "django.db.backends.sqlite3",
-        "NAME": BASE_DIR / "db.sqlite3",
+        "NAME": os.path.join(BASE_DIR, "db.sqlite3"),
     }
 }
 
@@ -101,7 +101,7 @@ USE_TZ = True
 
 STATIC_URL = "/static/"
 STATICFILES_DIRS = [
-    BASE_DIR / "auto_parts" / "static",
+    os.path.join(BASE_DIR, "auto_parts", "static"),
 ]
 STATIC_ROOT = os.path.join(BASE_DIR, "static")
 
