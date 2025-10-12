@@ -18,11 +18,15 @@
 
 ## Для разработки
 
-1. Клонировать репозитрорий.
+1. Клонировать репозиторий.
 2. Установить зависимости:
 	1. `python -m venv env`
 	2. `source ./env/bin/activate`
 	2. `pip install -r requirements-dev.txt`
-3. Установить `pre-commit`: `pre-commit install`
-4. Запустить `pytest --looponfail` или `pytest -f` из папки "auto_parts_site (with DB, back, front)".
-5. Писать код по TDD, где применимо.
+3. Настроить переменные окружения (из папки "auto_parts_site (with DB, back, front)"): `cp .env.example .env`.
+4. Установить `pre-commit`: `pre-commit install`.
+5. Запустить `pytest --looponfail` или `pytest -f` из папки "auto_parts_site (with DB, back, front)".
+6. Запустить `python manage.py runserver` из папки "auto_parts_site (with DB, back, front)".
+7. Писать код по TDD, где применимо.
+
+При коммитах будут запускаться pre-commit hooks. Вероятно, что файлы будут отформатированы, а коммит прервется. Необходимо повторить `git add` для изменившихся файлов и повторить `git commit`.
