@@ -6,43 +6,43 @@ from django.db import migrations, models
 class Migration(migrations.Migration):
 
     dependencies = [
-        ('auto_parts', '0001_initial'),
+        ("auto_parts", "0001_initial"),
     ]
 
     operations = [
         migrations.AddField(
-            model_name='autopart',
-            name='image',
-            field=models.ImageField(blank=True, null=True, upload_to='parts_images/'),
+            model_name="autopart",
+            name="image",
+            field=models.ImageField(blank=True, null=True, upload_to="parts_images/"),
         ),
         migrations.AlterField(
-            model_name='autopart',
-            name='article',
+            model_name="autopart",
+            name="article",
             field=models.CharField(max_length=50),
         ),
         migrations.AlterField(
-            model_name='autopart',
-            name='car_models',
+            model_name="autopart",
+            name="car_models",
             field=models.TextField(),
         ),
         migrations.AlterField(
-            model_name='autopart',
-            name='is_analog',
+            model_name="autopart",
+            name="is_analog",
             field=models.BooleanField(default=False),
         ),
         migrations.AlterField(
-            model_name='autopart',
-            name='manufacturer_article',
-            field=models.CharField(blank=True, default='', max_length=100),
+            model_name="autopart",
+            name="manufacturer_article",
+            field=models.CharField(blank=True, default="", max_length=100),
         ),
         migrations.AlterField(
-            model_name='autopart',
-            name='name',
+            model_name="autopart",
+            name="name",
             field=models.CharField(max_length=200),
         ),
         migrations.AlterField(
-            model_name='autopart',
-            name='price',
+            model_name="autopart",
+            name="price",
             field=models.DecimalField(decimal_places=2, max_digits=10),
         ),
     ]

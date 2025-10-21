@@ -2,5 +2,5 @@ from django.apps import AppConfig
 
 
 class AutoPartsConfig(AppConfig):
-    default_auto_field = 'django.db.models.BigAutoField'
-    name = 'auto_parts'
+    default_auto_field = "django.db.models.BigAutoField"
+    name = "auto_parts"

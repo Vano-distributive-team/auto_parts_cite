@@ -4,31 +4,34 @@ import os
 from watchdog.observers import Observer
 from watchdog.events import FileSystemEventHandler
 
-DB_PATH = 'parts_db.accdb'  
-HTML_OUTPUT = 'index.html'  
-REFRESH_INTERVAL = 5  
+DB_PATH = "parts_db.accdb"
+HTML_OUTPUT = "index.html"
+REFRESH_INTERVAL = 5
+
 
 def get_connection():
     """Устанавливает соединение с базой данных Access"""
     conn_str = (
-        r'DRIVER={Microsoft Access Driver (*.mdb, *.accdb)};'
-        f'DBQ={os.path.abspath(DB_PATH)};'
+        r"DRIVER={Microsoft Access Driver (*.mdb, *.accdb)};"
+        f"DBQ={os.path.abspath(DB_PATH)};"
     )
     return pyodbc.connect(conn_str)
+
 
 def fetch_parts_data(conn):
     """Извлекает данные о запчастях из базы"""
     cursor = conn.cursor()
-    cursor.execute('SELECT * FROM Parts') 
-    
+    cursor.execute("SELECT * FROM Parts")
+
     columns = [column[0] for column in cursor.description]
     rows = cursor.fetchall()
-    
+
     parts_data = []
     for row in rows:
         parts_data.append(dict(zip(columns, row)))
-    
+
     return parts_data
+
 
 def generate_html(data):
     """Генерирует каталог запчастей в HTML"""
@@ -85,14 +88,16 @@ def generate_html(data):
                 <th>Артикул производителя</th>
             </tr>
     """
-    
+
     for part in data:
-        part_type = ('<span class="original">Оригинал</span>' 
-                    if not part.get('Аналог', False) 
-                    else f'<span class="analog">Аналог</span>')
-        
-        manufacturer_code = part.get('Артикул производителя', '')
-        
+        part_type = (
+            '<span class="original">Оригинал</span>'
+            if not part.get("Аналог", False)
+            else f'<span class="analog">Аналог</span>'
+        )
+
+        manufacturer_code = part.get("Артикул производителя", "")
+
         html += f"""
             <tr>
                 <td>{part.get('Название', '')}</td>
@@ -103,7 +108,7 @@ def generate_html(data):
                 <td>{manufacturer_code if manufacturer_code else '-'}</td>
             </tr>
         """
-    
+
     html += f"""
         </table>
         <div class="last-update">
@@ -112,18 +117,21 @@ def generate_html(data):
     </body>
     </html>
     """
-    
-    with open(HTML_OUTPUT, 'w', encoding='utf-8') as f:
+
+    with open(HTML_OUTPUT, "w", encoding="utf-8") as f:
         f.write(html)
-    
+
     print(f"Каталог обновлен: {HTML_OUTPUT}")
+
 
 class DBChangeHandler(FileSystemEventHandler):
     """Обработчик изменений в файле базы данных"""
+
     def on_modified(self, event):
         if event.src_path.endswith(DB_PATH):
             print("\nОбнаружены изменения в базе данных. Обновление каталога...")
             update_catalog()
+
 
 def update_catalog():
     """Обновляет HTML-каталог"""
@@ -135,26 +143,28 @@ def update_catalog():
     except Exception as e:
         print(f"Ошибка при обновлении каталога: {str(e)}")
 
+
 def monitor_database():
     """Мониторит изменения в базе данных"""
     event_handler = DBChangeHandler()
     observer = Observer()
     observer.schedule(event_handler, path=os.path.dirname(os.path.abspath(DB_PATH)))
     observer.start()
-    
+
     print(f"Мониторинг базы данных {DB_PATH} запущен...")
     print(f"HTML-каталог будет обновляться автоматически")
     print(f"Для выхода нажмите Ctrl+C\n")
-    
+
     try:
         update_catalog()
-        
+
         while True:
             time.sleep(REFRESH_INTERVAL)
     except KeyboardInterrupt:
         observer.stop()
         print("\nМониторинг остановлен")
     observer.join()
+
 
 if __name__ == "__main__":
     if not os.path.exists(DB_PATH):

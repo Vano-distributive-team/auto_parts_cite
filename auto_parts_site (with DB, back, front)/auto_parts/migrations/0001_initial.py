@@ -7,20 +7,40 @@ class Migration(migrations.Migration):
 
     initial = True
 
-    dependencies = [
-    ]
+    dependencies = []
 
     operations = [
         migrations.CreateModel(
-            name='AutoPart',
+            name="AutoPart",
             fields=[
-                ('id', models.BigAutoField(auto_created=True, primary_key=True, serialize=False, verbose_name='ID')),
-                ('name', models.CharField(max_length=255, verbose_name='Название')),
-                ('article', models.CharField(max_length=50, verbose_name='Артикул')),
-                ('car_models', models.TextField(verbose_name='Модели авто')),
-                ('price', models.DecimalField(decimal_places=2, max_digits=10, verbose_name='Цена (руб)')),
-                ('is_analog', models.BooleanField(verbose_name='Аналог')),
-                ('manufacturer_article', models.CharField(blank=True, max_length=50, null=True, verbose_name='Артикул производителя')),
+                (
+                    "id",
+                    models.BigAutoField(
+                        auto_created=True,
+                        primary_key=True,
+                        serialize=False,
+                        verbose_name="ID",
+                    ),
+                ),
+                ("name", models.CharField(max_length=255, verbose_name="Название")),
+                ("article", models.CharField(max_length=50, verbose_name="Артикул")),
+                ("car_models", models.TextField(verbose_name="Модели авто")),
+                (
+                    "price",
+                    models.DecimalField(
+                        decimal_places=2, max_digits=10, verbose_name="Цена (руб)"
+                    ),
+                ),
+                ("is_analog", models.BooleanField(verbose_name="Аналог")),
+                (
+                    "manufacturer_article",
+                    models.CharField(
+                        blank=True,
+                        max_length=50,
+                        null=True,
+                        verbose_name="Артикул производителя",
+                    ),
+                ),
             ],
         ),
     ]

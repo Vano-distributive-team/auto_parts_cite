@@ -6,13 +6,24 @@ from django.db import migrations, models
 class Migration(migrations.Migration):
 
     dependencies = [
-        ('auto_parts', '0002_auto_20250409_2237'),
+        ("auto_parts", "0002_auto_20250409_2237"),
     ]
 
     operations = [
         migrations.AddField(
-            model_name='autopart',
-            name='category',
-            field=models.CharField(choices=[('engine', 'Двигатель'), ('transmission', 'Трансмиссия'), ('brakes', 'Тормозная система'), ('suspension', 'Подвеска'), ('electrical', 'Электрика'), ('body', 'Кузовные детали')], default='engine', max_length=50),
+            model_name="autopart",
+            name="category",
+            field=models.CharField(
+                choices=[
+                    ("engine", "Двигатель"),
+                    ("transmission", "Трансмиссия"),
+                    ("brakes", "Тормозная система"),
+                    ("suspension", "Подвеска"),
+                    ("electrical", "Электрика"),
+                    ("body", "Кузовные детали"),
+                ],
+                default="engine",
+                max_length=50,
+            ),
         ),
     ]
