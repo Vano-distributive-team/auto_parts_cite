@@ -7,9 +7,9 @@ load_dotenv()
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 
-SECRET_KEY = os.environ.get("DJANGO_SECRET_KEY")
+SECRET_KEY = os.getenv("DJANGO_SECRET_KEY")
 
-if os.getenv("ENVIRONMENT") == "production":
+if os.getenv("USE_TLS") == "True":
     SECURE_PROXY_SSL_HEADER = ("HTTP_X_FORWARDED_PROTO", "https")
     SECURE_SSL_REDIRECT = True
 
@@ -20,9 +20,9 @@ if os.getenv("ENVIRONMENT") == "production":
     SECURE_HSTS_INCLUDE_SUBDOMAINS = True
     SECURE_HSTS_PRELOAD = True
 
-ALLOWED_HOSTS = os.getenv("ALLOWED_HOSTS", "localhost 127.0.0.1").split()
+ALLOWED_HOSTS = os.getenv("ALLOWED_HOSTS").split()
 
-DEBUG = os.getenv("ENVIRONMENT") == "development"
+DEBUG = os.getenv("DEBUG") == "True"
 
 INSTALLED_APPS = [
     "django.contrib.admin",
