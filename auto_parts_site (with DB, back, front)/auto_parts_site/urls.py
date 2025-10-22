@@ -1,20 +1,20 @@
-from django.contrib import admin
-from django.urls import path
-from django.views.generic import TemplateView
 from auto_parts.views import (
-    parts_list,
-    search_results,
     advanced_search,
-    index,
-    product_detail,
-    register_view,
-    login_view,
     categories_view,
     contacts_view,
+    index,
+    login_view,
+    parts_list,
+    product_detail,
+    register_view,
+    search_results,
 )
-from django.contrib.auth.views import LogoutView
 from django.conf import settings
 from django.conf.urls.static import static
+from django.contrib import admin
+from django.contrib.auth.views import LogoutView
+from django.urls import path
+from django.views.generic import TemplateView
 
 urlpatterns = [
     path("admin/", admin.site.urls),

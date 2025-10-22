@@ -1,8 +1,9 @@
-import pyodbc
-import time
 import os
-from watchdog.observers import Observer
+import time
+
+import pyodbc
 from watchdog.events import FileSystemEventHandler
+from watchdog.observers import Observer
 
 DB_PATH = "parts_db.accdb"
 HTML_OUTPUT = "index.html"
@@ -45,8 +46,8 @@ def generate_html(data):
         <style>
             body {{ font-family: Arial, sans-serif; margin: 20px; }}
             h1 {{ color: #2c3e50; }}
-            .parts-table {{ 
-                width: 100%; 
+            .parts-table {{
+                width: 100%;
                 border-collapse: collapse;
                 margin-top: 20px;
             }}
@@ -68,7 +69,7 @@ def generate_html(data):
             .original {{ color: #27ae60; font-weight: bold; }}
             .analog {{ color: #e67e22; }}
             .price {{ font-weight: bold; color: #c0392b; }}
-            .last-update {{ 
+            .last-update {{
                 margin-top: 20px;
                 color: #7f8c8d;
                 font-size: 0.9em;
@@ -93,7 +94,7 @@ def generate_html(data):
         part_type = (
             '<span class="original">Оригинал</span>'
             if not part.get("Аналог", False)
-            else f'<span class="analog">Аналог</span>'
+            else '<span class="analog">Аналог</span>'
         )
 
         manufacturer_code = part.get("Артикул производителя", "")
@@ -152,8 +153,8 @@ def monitor_database():
     observer.start()
 
     print(f"Мониторинг базы данных {DB_PATH} запущен...")
-    print(f"HTML-каталог будет обновляться автоматически")
-    print(f"Для выхода нажмите Ctrl+C\n")
+    print("HTML-каталог будет обновляться автоматически")
+    print("Для выхода нажмите Ctrl+C\n")
 
     try:
         update_catalog()

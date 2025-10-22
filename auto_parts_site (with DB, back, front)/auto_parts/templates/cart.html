@@ -26,12 +26,12 @@
                 <label for="fullname">ФИО:</label>
                 <input type="text" id="fullname" name="fullname" required>
             </div>
-            
+
             <div class="form-group">
                 <label for="phone">Номер телефона:</label>
                 <input type="tel" id="phone" name="phone" pattern="[\d\+\-\(\) ]+" required>
             </div>
-            
+
             <div class="form-group">
                 <label for="address-search">Поиск адреса:</label>
                 <input type="text" id="address-search" class="address-search-input" placeholder="Начните вводить адрес...">
@@ -42,7 +42,7 @@
                 <label>Выберите адрес на карте:</label>
                 <div id="map" class="map"></div>
             </div>
-            
+
             <div class="form-group">
                 <label for="address">Полный адрес доставки:</label>
                 <textarea id="address" name="address" readonly required></textarea>
@@ -52,7 +52,7 @@
                 <label for="postal_code">Почтовый индекс:</label>
                 <input type="text" id="postal_code" name="postal_code" pattern="[\d-]*" readonly required>
             </div>
-            
+
             <div class="form-group">
                 <label>Способ оплаты:</label>
                 <div class="payment-methods">
@@ -60,19 +60,19 @@
                         <input type="radio" id="qr" name="payment" value="qr" required>
                         <label for="qr">Оплата по СБП</label>
                     </div>
-                    
+
                     <div class="payment-method">
                         <input type="radio" id="card" name="payment" value="card">
                         <label for="card">Банковская карта</label>
                     </div>
-                    
+
                     <div class="payment-method">
                         <input type="radio" id="cash" name="payment" value="cash">
                         <label for="cash">Наличными при получении</label>
                     </div>
                 </div>
             </div>
-            
+
             <div class="form-buttons">
                 <button type="submit" class="btn submit-order">Подтвердить заказ</button>
                 <button type="button" class="btn cancel-order">Отмена</button>

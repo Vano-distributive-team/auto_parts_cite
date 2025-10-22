@@ -8,7 +8,7 @@ document.addEventListener('DOMContentLoaded', function() {
         profileButton.addEventListener('click', (e) => {
             e.stopPropagation(); // Предотвращаем всплытие события
             isOpen = !isOpen;
-            
+
             if (isOpen) {
                 profileDropdown.style.display = 'block';
                 setTimeout(() => {

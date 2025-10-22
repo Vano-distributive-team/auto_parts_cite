@@ -1,3 +1,4 @@
+black
 Django
 django-crispy-forms
 elasticsearch-dsl
@@ -5,4 +6,3 @@ Pillow
 python-dotenv
 stripe
 whitenoise
-black

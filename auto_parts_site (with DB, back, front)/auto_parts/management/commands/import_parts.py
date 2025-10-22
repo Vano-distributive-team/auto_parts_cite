@@ -1,5 +1,5 @@
-from django.core.management.base import BaseCommand
 from auto_parts.models import AutoPart
+from django.core.management.base import BaseCommand
 
 
 class Command(BaseCommand):

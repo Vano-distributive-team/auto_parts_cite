@@ -10,7 +10,7 @@ class Cart {
     // Добавление товара в корзину
     addItem(id, name, price) {
         const existingItem = this.items.find(item => item.id === id);
-        
+
         if (existingItem) {
             existingItem.quantity += 1;
         } else {
@@ -21,7 +21,7 @@ class Cart {
                 quantity: 1
             });
         }
-        
+
         this.saveCart();
         this.updateCartDisplay();
         this.updateCartCounter();
@@ -77,7 +77,7 @@ class Cart {
         notification.className = 'notification';
         notification.textContent = message;
         document.body.appendChild(notification);
-        
+
         setTimeout(() => {
             notification.remove();
         }, 3000);
@@ -87,10 +87,10 @@ class Cart {
     updateCartDisplay() {
         const cartItems = document.getElementById('cart-items');
         const totalPrice = document.getElementById('total-price');
-        
+
         if (cartItems) {
             cartItems.innerHTML = '';
-            
+
             if (this.items.length === 0) {
                 cartItems.innerHTML = '<p class="empty-cart">Ваша корзина пуста</p>';
                 if (document.getElementById('show-checkout-btn')) {
@@ -106,7 +106,7 @@ class Cart {
                             <p>Цена: ${item.price} руб.</p>
                         </div>
                         <div class="cart-item-controls">
-                            <input type="number" class="quantity-input" value="${item.quantity}" min="1" 
+                            <input type="number" class="quantity-input" value="${item.quantity}" min="1"
                                 data-id="${item.id}">
                             <button class="remove-btn" data-id="${item.id}">Удалить</button>
                         </div>
@@ -132,7 +132,7 @@ class Cart {
 
         orderForm.addEventListener('submit', (e) => {
             e.preventDefault();
-            
+
             const formData = new FormData(orderForm);
             const orderData = {
                 customerInfo: {
@@ -148,13 +148,13 @@ class Cart {
 
             // Здесь можно добавить отправку заказа на сервер
             console.log('Заказ оформлен:', orderData);
-            
+
             // Очищаем корзину
             this.items = [];
             this.saveCart();
             this.updateCartDisplay();
             this.updateCartCounter();
-            
+
             // Скрываем форму и показываем сообщение об успехе
             document.getElementById('checkout-form').style.display = 'none';
             this.showNotification('Заказ успешно оформлен!');
