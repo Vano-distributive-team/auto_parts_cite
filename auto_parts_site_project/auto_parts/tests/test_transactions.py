@@ -228,7 +228,10 @@ class TestPerformanceAndConcurrency:
             """Функция для создания пользователя в отдельном потоке"""
             try:
                 with transaction.atomic():
-                    username = username
+                    _ = User.objects.create(
+                        username=username,
+                        email=f"{username}@example.com",
+                    )
                     return f"{username}_success"
             except Exception as e:
                 return f"{username}_error: {e}"
@@ -253,9 +256,15 @@ class TestPerformanceAndConcurrency:
         # Проверяем результаты
         success_count = len([r for r in results if "success" in r])
         print(f"✓ Конкурентные транзакции: {success_count} успешных из 5")
+        print(f"Все результаты: {results}")
 
         # Должно быть создано 5 пользователей
-        assert User.objects.filter(username__startswith="concurrent_").count() == 5
+        created_users = User.objects.filter(username__startswith="concurrent_")
+        print(
+            f"Созданные пользователи: {list(created_users.values_list('username', flat=True))}"
+        )
+
+        assert created_users.count() == 5
 
 
 # Дополнительные утилиты для тестирования
