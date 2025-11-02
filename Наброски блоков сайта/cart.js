@@ -8,10 +8,10 @@ document.addEventListener('DOMContentLoaded', () => {
         let total = 0;
 
         cartContent.innerHTML = '';
-        
+
         cart.forEach((item, index) => {
             total += item.price * item.quantity;
-            
+
             const itemElement = document.createElement('div');
             itemElement.className = 'cart-item';
             itemElement.innerHTML = `
@@ -20,9 +20,9 @@ document.addEventListener('DOMContentLoaded', () => {
                     <p>Цена: ${item.price} ₽</p>
                 </div>
                 <div>
-                    <input type="number" 
-                           value="${item.quantity}" 
-                           min="1" 
+                    <input type="number"
+                           value="${item.quantity}"
+                           min="1"
                            class="quantity-input"
                            data-index="${index}">
                     <button class="btn remove-btn" data-index="${index}">Удалить</button>
@@ -43,14 +43,14 @@ document.addEventListener('DOMContentLoaded', () => {
                 price: parseInt(button.dataset.price),
                 quantity: 1
             };
-            
+
             const existingItem = cart.find(i => i.id === item.id);
             if (existingItem) {
                 existingItem.quantity++;
             } else {
                 cart.push(item);
             }
-            
+
             localStorage.setItem('cart', JSON.stringify(cart));
             updateCartDisplay();
         });
@@ -78,8 +78,8 @@ document.addEventListener('DOMContentLoaded', () => {
     updateCartDisplay();
 });
 
-//нужно еще ебануть обработчики событий для добавления, 
-//удаления и изменения количества товаров, 
+//нужно еще ебануть обработчики событий для добавления,
+//удаления и изменения количества товаров,
 //а также обновление отображения корзины и общей суммы
 //ну и еще всякой хуйни
 //если мы js вообще будем подключат

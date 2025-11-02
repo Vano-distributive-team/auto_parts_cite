@@ -1,8 +1,8 @@
-Django
-django-crispy-forms
-elasticsearch-dsl
-Pillow
-python-dotenv
-stripe
-whitenoise
-black
+black==25.9.0
+Django==5.2.7
+django-crispy-forms==2.4
+elasticsearch-dsl==8.18.0
+pillow==12.0.0
+python-dotenv==1.1.1
+stripe==13.0.1
+whitenoise==6.11.0

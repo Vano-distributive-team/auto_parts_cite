@@ -2,7 +2,7 @@ name: CI
 
 on:
   push:
-    branches: [ "main" ]
+    branches: [ "main", "testing" ]
   pull_request:
     branches: [ "main" ]
 
@@ -13,7 +13,7 @@ jobs:
     strategy:
       max-parallel: 4
       matrix:
-        python-version: [3.11]  # Other versions can be added. Btw, 3.13 currently fails due to outdated packages.
+        python-version: [3.11,3.12,3.13]
 
     steps:
     - uses: actions/checkout@v5
@@ -53,7 +53,6 @@ jobs:
     - name: Run pre-commit on all files
       run: |
         pre-commit run --all-files
-      continue-on-error: true  # TODO: remove after black format and flake8 errors fix
 
     - name: Run Tests
       working-directory: "./auto_parts_site (with DB, back, front)"
