@@ -39,8 +39,8 @@ Motuz Motors – это интернет-магазин автозапчасте
 	2. `source ./env/bin/activate`
 	3. `pip install -r requirements-dev.txt`
 3. Настроить переменные окружения:
-	1. `cd "auto_parts_site (with DB, back, front)"`
-	2. `cp .env.example .env`
+	1. `cd auto_parts_site_project`
+	2. `cp .env.example .env; cp .env.example ../.env`
 4. Установить `pre-commit`: `pre-commit install`.
 5. Запустить `pytest --looponfail` или `pytest -f`.
 6. Запустить `python manage.py runserver`.
