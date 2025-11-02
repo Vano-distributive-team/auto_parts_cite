@@ -1,0 +1,43 @@
+{% extends 'base.html' %}
+
+{% block title %}
+    {% if category %}
+        {{ category|title }} - Motuz Motors
+    {% else %}
+        Все запчасти - Motuz Motors
+    {% endif %}
+{% endblock %}
+
+{% block content %}
+<section class="parts-list">
+    <div class="parts-list-header">
+        <a href="{% url 'categories' %}" class="back-button">← Назад к категориям</a>
+        <h2>
+            {% if category %}
+                Запчасти категории: {{ category|title }}
+            {% else %}
+                Все запчасти
+            {% endif %}
+        </h2>
+    </div>
+
+    <div class="catalog-grid">
+        {% for part in parts %}
+        <article class="item-card">
+            <a href="{% url 'product_detail' part.id %}" class="product-link">
+                {% if part.image %}
+                    <img src="{{ part.image.url }}" alt="{{ part.name }}">
+                {% endif %}
+                <h3>{{ part.name }}</h3>
+                <p>Артикул: {{ part.article }}</p>
+                <p>Модели авто: {{ part.car_models }}</p>
+                <p class="price">Цена: {{ part.price }} руб.</p>
+                <p>Аналог: {{ part.is_analog|yesno:"Да,Нет" }}</p>
+            </a>
+        </article>
+        {% empty %}
+        <p>В данной категории пока нет запчастей.</p>
+        {% endfor %}
+    </div>
+</section>
+{% endblock %}

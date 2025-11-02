@@ -1,0 +1,57 @@
+{% extends 'base.html' %}
+
+{% block title %}Расширенный поиск | Motuz Motors{% endblock %}
+
+{% block content %}
+<section class="search-form advanced">
+    <form method="get" action="/search/">
+        <div class="search-group">
+            <label for="query">Поиск по названию, марке авто или артикулу:</label>
+            <input type="text" id="query" name="query" value="{{ request.GET.query }}" placeholder="Например: фильтр, Toyota, FT-1001">
+        </div>
+
+        <div class="search-group">
+            <label for="is_analog">Тип запчасти:</label>
+            <select id="is_analog" name="is_analog">
+                <option value="">Все типы</option>
+                <option value="true" {% if request.GET.is_analog == 'true' %}selected{% endif %}>Аналог</option>
+                <option value="false" {% if request.GET.is_analog == 'false' %}selected{% endif %}>Оригинал</option>
+            </select>
+        </div>
+
+        <div class="price-range">
+            <div class="search-group">
+                <label for="min_price">Цена от:</label>
+                <input type="number" id="min_price" name="min_price" value="{{ request.GET.min_price }}" min="0">
+            </div>
+            <div class="search-group">
+                <label for="max_price">Цена до:</label>
+                <input type="number" id="max_price" name="max_price" value="{{ request.GET.max_price }}" min="0">
+            </div>
+        </div>
+
+        <button type="submit" class="btn">Применить</button>
+    </form>
+</section>
+
+{% if filtered_parts %}
+<section class="search-results">
+    <h2>Результаты поиска</h2>
+    <div class="catalog-grid">
+        {% for part in filtered_parts %}
+        <article class="item-card">
+            <a href="{% url 'product_detail' part.id %}" class="product-link">
+                <h3>{{ part.name }}</h3>
+                <p>Артикул: {{ part.article }}</p>
+                <p>Модели авто: {{ part.car_models }}</p>
+                <p class="price">Цена: {{ part.price }} руб.</p>
+                <p>Аналог: {{ part.is_analog|yesno:"Да,Нет" }}</p>
+            </a>
+        </article>
+        {% empty %}
+        <p>По вашему запросу ничего не найдено.</p>
+        {% endfor %}
+    </div>
+</section>
+{% endif %}
+{% endblock %}

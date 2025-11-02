@@ -26,7 +26,7 @@
 3. Настроить переменные окружения (из папки "auto_parts_site (with DB, back, front)"): `cp .env.example .env`.
 4. Установить `pre-commit`: `pre-commit install`.
 5. Запустить `pytest --looponfail` или `pytest -f` из папки "auto_parts_site (with DB, back, front)".
-6. Запустить `python manage.py runserver` из папки "auto_parts_site (with DB, back, front)".
+6. Запустить `python manage.py runserver` из папки "auto_parts_site_project".
 7. Писать код по TDD, где применимо.
 
 При коммитах будут запускаться pre-commit hooks. Вероятно, что файлы будут отформатированы, а коммит прервется. Необходимо повторить `git add` для изменившихся файлов и повторить `git commit`.

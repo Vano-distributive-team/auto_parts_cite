@@ -1,0 +1,27 @@
+{% extends 'base.html' %}
+
+{% block title %}Результаты поиска | Motuz Motors{% endblock %}
+
+{% block content %}
+<section class="search-results">
+    {% if query %}
+    <h2>Результаты поиска по запросу: "{{ query }}"</h2>
+    {% endif %}
+
+    <div class="catalog-grid">
+        {% for part in filtered_parts %}
+        <article class="item-card">
+            <a href="{% url 'product_detail' part.id %}" class="product-link">
+                <h3>{{ part.name }}</h3>
+                <p>Артикул: {{ part.article }}</p>
+                <p>Модели авто: {{ part.car_models }}</p>
+                <p class="price">Цена: {{ part.price }} руб.</p>
+                <p>Аналог: {{ part.is_analog|yesno:"Да,Нет" }}</p>
+            </a>
+        </article>
+        {% empty %}
+        <p>По вашему запросу ничего не найдено.</p>
+        {% endfor %}
+    </div>
+</section>
+{% endblock %}

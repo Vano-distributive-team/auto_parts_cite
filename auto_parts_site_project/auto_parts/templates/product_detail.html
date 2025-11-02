@@ -1,0 +1,34 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}{{ part.name }} | Motuz Motors{% endblock %}
+
+{% block content %}
+<div class="product-detail-container">
+    <div class="back-link-container">
+        <a href="javascript:history.back()" class="back-button">← Назад</a>
+    </div>
+    <section class="product-detail">
+        <div class="product-image">
+            <div class="part-image">
+                <img src="{{ part.get_image_url }}" alt="{{ part.name }}"
+                     onerror="this.src='{% static 'default-part.svg' %}'"
+                     class="product-image">
+            </div>
+        </div>
+        <div class="product-info">
+            <h1>{{ part.name }}</h1>
+            <p class="article">Артикул: {{ part.article }}</p>
+            <p class="car-models">Подходит для: {{ part.car_models }}</p>
+            <p class="price">Цена: {{ part.price }} руб.</p>
+            <p class="analog">{{ part.is_analog|yesno:"Аналог,Оригинал" }}</p>
+            {% if part.is_analog %}
+                <p class="manufacturer">Артикул производителя: {{ part.manufacturer_article }}</p>
+            {% endif %}
+            <button class="add-to-cart-btn" data-part-id="{{ part.id }}" data-part-name="{{ part.name }}" data-part-price="{{ part.price }}">
+                Добавить в корзину
+            </button>
+        </div>
+    </section>
+</div>
+{% endblock %}

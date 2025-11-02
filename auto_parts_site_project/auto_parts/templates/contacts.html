@@ -1,0 +1,46 @@
+{% extends 'base.html' %}
+
+{% block title %}Контакты - Motuz Motors{% endblock %}
+
+{% block content %}
+<div class="contacts-container">
+    <h2>Наши контакты</h2>
+    <div class="contact-items">
+        <div class="contact-card">
+            <h3>Телефон</h3>
+            <p><a href="tel:{{ contact_info.phone }}">{{ contact_info.phone }}</a></p>
+        </div>
+        <div class="contact-card">
+            <h3>Email</h3>
+            <p><a href="mailto:{{ contact_info.email }}">{{ contact_info.email }}</a></p>
+        </div>
+        <div class="contact-card">
+            <h3>Адрес</h3>
+            <p>{{ contact_info.address }}</p>
+        </div>
+    </div>
+
+    <div class="map-container">
+        <h3>Мы на карте</h3>
+        <div id="map" class="map"></div>
+    </div>
+
+    <div class="working-hours">
+        <h3>Режим работы</h3>
+        <ul>
+            <li>Понедельник - Пятница: {{ contact_info.working_hours.weekdays }}</li>
+            <li>Суббота: {{ contact_info.working_hours.saturday }}</li>
+            <li>Воскресенье: {{ contact_info.working_hours.sunday }}</li>
+        </ul>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    // Передаем координаты из Django в JavaScript
+    const shopCoordinates = [{{ contact_info.coordinates.lat }}, {{ contact_info.coordinates.lng }}];
+</script>
+<script src="https://api-maps.yandex.ru/2.1/?apikey=ваш-api-ключ&lang=ru_RU"></script>
+<script src="/static/address-map.js"></script>
+{% endblock %}
