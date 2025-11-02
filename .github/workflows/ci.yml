@@ -37,7 +37,7 @@ jobs:
         pip install -r requirements-dev.txt
 
     - name: Copy environment variables
-      working-directory: "./auto_parts_site (with DB, back, front)"
+      working-directory: "./auto_parts_site_project"
       run: |
         cp .env.example .env
 
@@ -55,6 +55,6 @@ jobs:
         pre-commit run --all-files
 
     - name: Run Tests
-      working-directory: "./auto_parts_site (with DB, back, front)"
+      working-directory: "./auto_parts_site_project"
       run: |
         pytest
