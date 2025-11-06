@@ -42,6 +42,7 @@ MIDDLEWARE = [
     "django.contrib.auth.middleware.AuthenticationMiddleware",
     "django.contrib.messages.middleware.MessageMiddleware",
     "django.middleware.clickjacking.XFrameOptionsMiddleware",
+    "auto_parts_site.middleware.SimpleWAFMiddleware",
 ]
 
 ROOT_URLCONF = "auto_parts_site.urls"
