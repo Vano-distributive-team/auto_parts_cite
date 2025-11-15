@@ -1,0 +1,24 @@
+../*
+
+!../auto_parts_site_project/
+!../requirements.txt
+!../.env
+
+
+../.git
+../.github
+../.pytest_cache
+../backup
+../deploy/docker_db
+../venv
+../Наброски блоков сайта
+../*.sqlite3
+../__pycache__
+../*.pyc
+../.dockerignore
+../Dockerfile
+../docker-compose.yml
+../README.md
+../COPYING
+../requirements-dev.txt
+.gitignore
