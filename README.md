@@ -58,6 +58,28 @@ Motuz Motors – это интернет-магазин автозапчасте
 2. `./usecase.sh`
 3. `./clearing_after_usecase.sh`
 
+### Отладка
+
+Если что-то не работает, можно попробовать другие команды.
+
+Импортировать части из БД:
+```bash
+python manage.py import_parts
+python manage.py shell -c "from auto_parts.models import AutoPart; print(f'Количество запчастей в базе: {AutoPart.objects.count()}')"
+```
+
+Удалить дубликаты если есть:
+```bash
+python manage.py shell -c "from auto_parts.models import AutoPart; AutoPart.objects.all().delete()" && python manage.py import_parts
+```
+
+Обновить миграции:
+```bash
+python manage.py makemigrations
+python manage.py migrate
+python manage.py runserver
+```
+
 ## Инструкции для развертывания WIP (story 7)
 
 ## Используемые ресурсы
