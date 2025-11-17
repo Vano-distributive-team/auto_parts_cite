@@ -8,6 +8,7 @@ RUN apt-get update \
     && rm -rf /var/lib/apt/lists/*
 
 RUN useradd --create-home --shell /bin/bash app
+RUN mkdir -p /home/app/static && chown -R app:app /home/app
 USER app
 WORKDIR /home/app
 
