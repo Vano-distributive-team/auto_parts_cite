@@ -12,10 +12,10 @@ RUN mkdir -p /home/app/static && chown -R app:app /home/app
 USER app
 WORKDIR /home/app
 
-COPY --chown=app:app ../requirements.txt .
+COPY --chown=app:app requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt
 
-COPY --chown=app:app ../auto_parts_site_project/ .
+COPY --chown=app:app auto_parts_site_project/ .
 
 ENV PATH="/home/app/.local/bin:${PATH}"
 

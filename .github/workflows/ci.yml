@@ -2,7 +2,7 @@ name: CI
 
 on:
   push:
-    branches: [ "main", "testing" ]
+    branches: [ "main", "test/*", "feature/*" ]
   pull_request:
     branches: [ "main" ]
 
@@ -40,6 +40,24 @@ jobs:
       working-directory: "./auto_parts_site_project"
       run: |
         cp .env.example .env
+
+    - name: Create env file
+      run: |
+        cat << EOF > .env
+        USE_TLS=${{ secrets.USE_TLS }}
+        DEBUG=${{ secrets.DEBUG }}
+        DJANGO_SECRET_KEY=${{ secrets.DJANGO_SECRET_KEY }}
+        ALLOWED_HOSTS=${{ secrets.ALLOWED_HOSTS }}
+        DJANGO_ALLOWED_HOSTS=${{ secrets.DJANGO_ALLOWED_HOSTS }}
+        POSTGRES_DB=${{ secrets.POSTGRES_DB }}
+        POSTGRES_NAME=${{ secrets.POSTGRES_NAME }}
+        POSTGRES_USER=${{ secrets.POSTGRES_USER }}
+        POSTGRES_PASSWORD=${{ secrets.POSTGRES_PASSWORD }}
+        POSTGRES_HOST=${{ secrets.POSTGRES_HOST }}
+        POSTGRES_PORT=${{ secrets.POSTGRES_PORT }}
+        GUNICORN_WORKERS=${{ secrets.GUNICORN_WORKERS }}
+        CREATE_SUPERUSER=${{ secrets.CREATE_SUPERUSER }}
+        EOF
 
     - name: Cache pre-commit
       uses: actions/cache@v3
