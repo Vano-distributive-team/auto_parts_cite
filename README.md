@@ -18,6 +18,16 @@ Motuz Motors – это интернет-магазин автозапчасте
 - Gunicorn - runner.
 - GitHub actions, workflows & pre-commit hooks - CI.
 
+## Галерея
+
+Страница сайта.
+
+<img width="1904" height="928" alt="image" src="https://github.com/user-attachments/assets/c96c2825-0bfe-4392-b371-fe302217f257" />
+
+Предполагаемое развертывание приложения (реализовано через docker compose).
+
+<img width="286" height="201" alt="image" src="https://github.com/user-attachments/assets/a94d2c0e-a226-496e-b4ea-c2259e0105ef" />
+
 ## Дорожная карта
 
 Семестр I:
