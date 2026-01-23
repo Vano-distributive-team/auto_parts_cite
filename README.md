@@ -51,17 +51,16 @@ Motuz Motors – это интернет-магазин автозапчасте
 	3. `pip install -r requirements-dev.txt`
 3. Настроить переменные окружения:
 	1. `cd auto_parts_site_project`
-	2. `cp .env.example .env; cp .env.example ../.env`
+	2. `cp .env.example .env; cp .env.example ../.env; cp .env.example ../deploy/.env`
 4. Установить `pre-commit`: `pre-commit install`.
 5. Обновить миграции Django:
 ```bash
 cd auto_parts_site_project
 python manage.py makemigrations
 python manage.py migrate
-python manage.py runserver
 ```
-6. Запустить `pytest --looponfail` или `pytest -f`.
-7. Запустить `python manage.py runserver`.
+6. Запустить `pytest --looponfail` или `pytest -f` в отдельном терминале для мониторинга тестов.
+7. Запустить сервер `python manage.py runserver`.
 8. Писать код по TDD, где применимо.
 
 При коммитах будут запускаться pre-commit hooks. Вероятно, что файлы будут отформатированы, а коммит прервется. Необходимо повторить `git add` для изменившихся файлов и повторить `git commit`.
@@ -87,7 +86,7 @@ python manage.py import_parts
 python manage.py shell -c "from auto_parts.models import AutoPart; print(f'Количество запчастей в базе: {AutoPart.objects.count()}')"
 ```
 
-Удалить дубликаты если есть:
+Заново импортировать детали:
 
 ```bash
 python manage.py shell -c "from auto_parts.models import AutoPart; AutoPart.objects.all().delete()" && python manage.py import_parts
