@@ -1,6 +1,6 @@
-# Motuz Motors
+Интернет-магазин автозапчастей Motuz Motors, развернутый с помощью docker контейнеров.
 
-Motuz Motors – это интернет-магазин автозапчастей, развернутый с помощью docker контейнеров.
+[English README](README.en.md)
 
 Среди основных функций приложения:
 
@@ -8,7 +8,7 @@ Motuz Motors – это интернет-магазин автозапчасте
 - Оформление заказа с доставкой.
 - Поиск по каталогу.
 
-## Стек
+# Стек
 
 - Django - backend framework.
 - Figma - дизайн.
@@ -19,7 +19,7 @@ Motuz Motors – это интернет-магазин автозапчасте
 - GitHub actions, workflows & pre-commit hooks - CI.
 - PythonAnywhere (wSGI + Nginx), dockerhub - CD.
 
-## Галерея
+# Галерея
 
 Страница сайта.
 
@@ -29,7 +29,7 @@ Motuz Motors – это интернет-магазин автозапчасте
 
 <img width="286" height="201" alt="image" src="https://github.com/user-attachments/assets/a94d2c0e-a226-496e-b4ea-c2259e0105ef" />
 
-## Инструкции для развертывания
+# Инструкции для развертывания
 
 Для развертывания приложения понадобится docker и docker-compose.
 
@@ -37,9 +37,9 @@ Motuz Motors – это интернет-магазин автозапчасте
 2. `cd deploy`
 3. `docker compose up -d`
 
-## Инструкции для разработки
+# Инструкции для разработки
 
-### Начало работы
+## Начало работы
 
 1. Клонировать репозиторий.
 2. Установить зависимости:
@@ -65,9 +65,9 @@ python manage.py migrate
 
 При коммитах будут запускаться pre-commit hooks. Вероятно, что файлы будут отформатированы, а коммит прервется. Необходимо повторить `git add` для изменившихся файлов и повторить `git commit`.
 
-### Резервирование
+# Резервирование
 
-Пример сценария резервирования БД можно найти в директории backup.
+Сценария резервирования БД можно найти в директории infrastructure/backup.
 
 Для запуска сценария резервирования:
 
@@ -75,11 +75,11 @@ python manage.py migrate
 2. `./usecase.sh`
 3. `./clearing_after_usecase.sh`
 
-### Решение проблем
+# Решение проблем
 
 Если что-то не работает, можно попробовать следующие команды.
 
-Импортировать части из БД:
+Импортировать детали из БД:
 
 ```bash
 python manage.py import_parts
@@ -100,13 +100,13 @@ python manage.py migrate
 python manage.py runserver
 ```
 
-## Используемые ресурсы
+# Используемые ресурсы
 
 - https://www.pythonanywhere.com/
 - https://www.conventionalcommits.org/en/v1.0.0/
 - https://12factor.net/
 
-## Участники
+# Участники
 
 Проект реализован силами следующих студентов:
 
@@ -125,6 +125,6 @@ python manage.py runserver
 - Поздеев Даниил
 - Степанов Николай
 
-## Лицензия
+# Лицензия
 
 GNU General Public License v3.0
