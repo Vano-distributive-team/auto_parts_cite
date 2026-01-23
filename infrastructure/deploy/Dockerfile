@@ -19,7 +19,7 @@ COPY --chown=app:app auto_parts_site_project/ .
 
 ENV PATH="/home/app/.local/bin:${PATH}"
 
-COPY --chown=app:app deploy/docker-entrypoint.sh .
+COPY --chown=app:app infrastructure/deploy/docker-entrypoint.sh .
 RUN chmod +x docker-entrypoint.sh
 
 ENTRYPOINT [ "/home/app/docker-entrypoint.sh" ]
